@@ -7,7 +7,7 @@ There are a few items that should be initially started. It's best to do this in 
 
 The files below assume the following environment variables:
 
-`PANDIR=/var/panoptes`  
+`PANDIR=/var/huntsman`  
 `HUNTSMAN_POCS=${PANDIR}/huntsman-pocs`  
 `POCS=${PANDIR}/POCS`  
 `PAWS=${PANDIR}/PAWS`
