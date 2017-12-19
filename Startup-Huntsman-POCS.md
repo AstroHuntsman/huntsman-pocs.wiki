@@ -5,9 +5,9 @@ There are a few items that should be initially started. It's best to do this in 
 
 The files below assume the following environment variables:
 
-`PANDIR=/var/panoptes`
-`HUNTSMAN_POCS=${PANDIR}/huntsman-pocs`
-`POCS=${PANDIR}/POCS`
+`PANDIR=/var/panoptes`  
+`HUNTSMAN_POCS=${PANDIR}/huntsman-pocs`  
+`POCS=${PANDIR}/POCS`  
 
 You should also be in the `huntsman-pocs-env` conda environment:
 
@@ -45,4 +45,16 @@ If you want to run the website:
 ```
 cd $PANDIR/PAWS
 python app.py
+```
+
+### Running in Jupyter Console
+If you want to run Hunstman in a jupyter console do the following inside `jupyter-console`:
+
+```
+from pocs import POCS
+from huntsman.observatory import HuntsmanObservatory
+obs = HuntsmanObservatory(simulator=['weather']) # Or pass nothing as simulator
+pocs = POCS(obs, messaging=True, state_machine_file='/var/panoptes/huntsman-pocs/conf_files/state_machine.yaml')
+pocs.initialize()
+pocs.run()
 ```
