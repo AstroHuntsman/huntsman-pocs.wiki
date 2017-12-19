@@ -8,6 +8,7 @@ The files below assume the following environment variables:
 `PANDIR=/var/panoptes`  
 `HUNTSMAN_POCS=${PANDIR}/huntsman-pocs`  
 `POCS=${PANDIR}/POCS`  
+`PAWS=${PANDIR}/PAWS`
 
 You should also be in the `huntsman-pocs-env` conda environment:
 
