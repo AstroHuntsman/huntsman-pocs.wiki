@@ -3,6 +3,8 @@
 There are a few items that should be initially started. It's best to do this in something like 
 `byobu` or `screen` inside a terminal so that the session doesn't die if the terminal application itself does.
 
+## Before starting the system
+
 The files below assume the following environment variables:
 
 `PANDIR=/var/panoptes`  
@@ -15,6 +17,15 @@ You should also be in the `huntsman-pocs-env` conda environment:
 ```
 source activate huntsman-pocs-env
 ```
+
+> Note: If you need to create the `huntsman-pocs-env`, run the following:
+>```
+> conda create -n huntsman-pocs-env python-3.6 jupyter scipy numpy
+> cd $POCS && pip install -r requirements.txt
+> cd $HUNTSMAN_POCS && pip install -r requirements.txt
+>```
+
+## Starting the system
 
 Each of the following items should be run in a separate screen:
 
@@ -59,3 +70,11 @@ pocs = POCS(obs, messaging=True, state_machine_file='/var/panoptes/huntsman-pocs
 pocs.initialize()
 pocs.run()
 ```
+
+### Log files
+To view the running log files do:
+```
+tail -F $PANDIR/logs/<log_file_name>
+```
+
+The `log_file_name` will depend on how you run the program. For the jupyter consoles this will be `ipykernel_launcher.py.log`. You can look in the directory to see the latest file.
