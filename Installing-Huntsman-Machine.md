@@ -4,6 +4,7 @@ This page describes how to do a clean install of everything that is required to 
 
 ## Setup environment
 
+**Environment Variables**   
 A few environment variables should be added to your `$HOME/.bash_profile`. These settings might require
 opening a new terminal before they take effect.
 
@@ -16,11 +17,19 @@ export PAWS=${PANDIR}/PAWS
 export HUNTSMAN_POCS=${PANDIR}/huntsman-pocs
 ```
 
+**Install folders**  
+```
+sufo mkdir $PANDIR && sudo chown $PANUSER $PANDIR
+mkdir -p $PANDIR/logs
+mkdir -p $PANDIR/images
+mkdir -p $PANDIR/mongo_data
+```
+
 ## Anaconda Python
 
 Anaconda is used to install python and all related modules.
 
-**Setup anaconda**
+**Setup anaconda** . 
 ```
 curl https://repo.continuum.io/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -o anaconda.sh
 # The -b option assumes you agree to license
@@ -29,7 +38,7 @@ rm anaconda.sh
 echo 'export PATH="$HOME/anaconda3/bin:$PATH"' >> $HOME/.bash_profile
 ```
 
-**Setup Huntsman environment**
+**Setup Huntsman environment** . 
 Open a new terminal and verify that you are running the anaconda version of Python. Type `python -V`
 and you should see something similar to `Python 3.6.3 :: Anaconda, Inc.`.
 
@@ -45,8 +54,9 @@ After install we want to ensure that the terminal is always loading this environ
 echo 'source activate huntsman-pocs-env' >> $HOME/.bash_profile
 ```
 
+## System packages
 
-### Homebrew
+**Homebrew**  
 A few items are installed via [Homebrew](https://brew.sh/):
 ```
 brew install pkg-config
@@ -59,4 +69,54 @@ brew install libz
 brew install bzip2
 brew install swig
 brew install cfitsio
+brew install gcc
 ```
+
+**astrometry.net**  
+Install astrometry.net as per the [instructions](http://astrometry.net/doc/build.html#build).
+```
+curl http://astrometry.net/downloads/astrometry.net-latest.tar.gz -o astrometry.tgz
+tar zxvf astrometry.tgz
+cd astrometry.net*
+make
+make py
+make extra
+make install INSTALL_DIR=$PANDIR/astrometry
+cd ../ && rm -rf astrometry.*
+```
+
+## Clone required repositories
+
+```
+cd $PANDIR
+git clone https://github.com/panoptes/POCS.git
+git clone https://github.com/panoptes/PAWS.git
+git clone https://github.com/AstroHuntsman/huntsman-pocs.git
+```
+Next we need to install the requirements for each repository:
+```
+cd $POCS && pip install -r requirements.txt
+cd $PAWS && pip install -r requirements.txt
+cd $HUNTSMAN_POCS && pip install -r requirements.txt
+```
+> Note: You might get a failure with the install of `pygraphviz`. This can be ignored.
+
+## Misc
+**Data download**  
+We need to download the astrometry.net index files as well as a coordinate database.
+
+```
+cd $POCS && python pocs/utils/data.py
+```
+
+**crontab**  
+The coordinate database downloaded above needs to be downloaded regularly to ensure accurate
+coordinates. In order to do this we add an entry to the crontab:
+
+> Note: The default editor for crontab is vim. If you don't know how to use vim ask a friend for help here.
+
+Type `crontab -e` to edit the crontab and then enter the following line:
+```
+* 12 * * 0 /Users/huntsman/anaconda3/envs/huntsman-pocs-env/bin/python $POCS/pocs/utils/data.py
+```
+This will cause the files to be downloaded every Sunday (`0`) at noon (`12`).
