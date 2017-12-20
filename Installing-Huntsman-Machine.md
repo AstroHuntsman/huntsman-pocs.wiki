@@ -7,6 +7,7 @@ This page describes how to do a clean install of everything that is required to 
 A few environment variables should be added to your `$HOME/.bash_profile`. These settings might require
 opening a new terminal before they take effect.
 
+Edit the file and add these at the end:
 ```
 export PANUSER=huntsman
 export PANDIR=/var/huntsman
