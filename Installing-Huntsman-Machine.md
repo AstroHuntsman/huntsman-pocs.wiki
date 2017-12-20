@@ -95,7 +95,7 @@ git clone https://github.com/AstroHuntsman/huntsman-pocs.git
 ```
 Next we need to install the requirements for each repository:
 ```
-cd $POCS && pip install -r requirements.txt
+cd $POCS && pip install -r requirements.txt && python setup.py install
 cd $PAWS && pip install -r requirements.txt
 cd $HUNTSMAN_POCS && pip install -r requirements.txt
 ```
