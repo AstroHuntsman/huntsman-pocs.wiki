@@ -19,7 +19,7 @@ export HUNTSMAN_POCS=${PANDIR}/huntsman-pocs
 
 **Install folders**  
 ```
-sufo mkdir $PANDIR && sudo chown $PANUSER $PANDIR
+sudo mkdir $PANDIR && sudo chown $PANUSER $PANDIR
 mkdir -p $PANDIR/logs
 mkdir -p $PANDIR/images
 mkdir -p $PANDIR/mongo_data
