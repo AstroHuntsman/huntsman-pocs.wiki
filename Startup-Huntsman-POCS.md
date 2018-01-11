@@ -66,7 +66,8 @@ If you want to run Hunstman in a jupyter console do the following inside `jupyte
 from pocs import POCS
 from huntsman.observatory import HuntsmanObservatory
 obs = HuntsmanObservatory(simulator=['weather']) # Or pass nothing as simulator
-pocs = POCS(obs, messaging=True, state_machine_file='/var/panoptes/huntsman-pocs/conf_files/state_machine.yaml')
+pocs = POCS(obs, messaging=True, 
+            state_machine_file='{}/conf_files/state_machine.yaml'.format(os.getenv('HUNTSMAN_POCS')))
 pocs.initialize()
 pocs.run()
 ```
