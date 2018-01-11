@@ -60,11 +60,12 @@ python app.py
 ```
 
 ### Running in Jupyter Console
-If you want to run Hunstman in a jupyter console do the following inside `jupyter-console`:
+If you want to run Hunstman in a jupyter console do the following inside `jupyter-console`, which should be run from `$HUNTSMAN_POCS`:
 
 ```
 from pocs import POCS
 from huntsman.observatory import HuntsmanObservatory
+import os
 obs = HuntsmanObservatory(simulator=['weather']) # Or pass nothing as simulator
 pocs = POCS(obs, messaging=True, 
             state_machine_file='{}/conf_files/state_machine.yaml'.format(os.getenv('HUNTSMAN_POCS')))
