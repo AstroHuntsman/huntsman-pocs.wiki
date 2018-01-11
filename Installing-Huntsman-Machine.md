@@ -65,7 +65,7 @@ brew install cairo
 brew install netpbm
 brew install libpng
 brew install libjpeg
-brew install libz
+~~brew install libz~~ #Not found
 brew install bzip2
 brew install swig
 brew install cfitsio
