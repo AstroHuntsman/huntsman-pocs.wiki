@@ -33,7 +33,7 @@ Anaconda is used to install python and all related modules.
 ```
 curl https://repo.continuum.io/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -o anaconda.sh
 # The -b option assumes you agree to license
-bash anaconda -b -p $HOME/anaconda3
+bash anaconda.sh -b -p $HOME/anaconda3
 rm anaconda.sh
 echo 'export PATH="$HOME/anaconda3/bin:$PATH"' >> $HOME/.bash_profile
 ```
