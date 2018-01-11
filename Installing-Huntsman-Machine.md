@@ -93,13 +93,22 @@ git clone https://github.com/panoptes/POCS.git
 git clone https://github.com/panoptes/PAWS.git
 git clone https://github.com/AstroHuntsman/huntsman-pocs.git
 ```
-Next we need to install the requirements for each repository:
+
+## Install module
+First we need to install the requirements:
 ```
-cd $POCS && pip install -r requirements.txt && python setup.py install
+# Go to directory and install requirements
+cd $POCS && pip install -r requirements.txt
+# Install the POCS module
+python setup.py install
+
+# Install requirements for PAWS website
 cd $PAWS && pip install -r requirements.txt
+
+# Install requirements for HUNTSMAN
 cd $HUNTSMAN_POCS && pip install -r requirements.txt
 ```
-> Note: You might get a failure with the install of `pygraphviz`. This can be ignored.
+> Note: You might get a failure with the install of `pygraphviz` while installing `POCS`. This can be ignored.
 
 ## Misc
 **Data download**  
