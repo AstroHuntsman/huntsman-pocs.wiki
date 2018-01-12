@@ -72,9 +72,9 @@ brew install cfitsio
 brew install gcc
 ```
 >Note: when installing cairo using homebrew, you may have to set the PKG_CONFIG_PATH environment variable manually. To do >this, copy and paste:
-```
+>```
 >export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/opt/X11/lib/pkgconfig
-```
+>```
 
 **astrometry.net**  
 Install astrometry.net as per the [instructions](http://astrometry.net/doc/build.html#build).
