@@ -100,6 +100,12 @@ git clone https://github.com/AstroHuntsman/huntsman-pocs.git
 
 ## Install module
 First we need to install the requirements:
+
+> Note: You may need to install pip setuptools if you have trouble with installing gunagala. To do this, run:
+>```
+>pip install --upgrade setuptools
+>```
+
 ```
 # Go to directory and install requirements
 cd $POCS && pip install -r requirements.txt
@@ -108,11 +114,6 @@ python setup.py install
 
 # Install requirements for PAWS website
 cd $PAWS && pip install -r requirements.txt
-
-> Note: You may need to install pip setuptools if you have trouble with installing gunagala. To do this, run:
->```
->pip install --upgrade setuptools
->```
 
 # Install requirements for HUNTSMAN
 cd $HUNTSMAN_POCS && pip install -r requirements.txt
