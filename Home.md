@@ -86,7 +86,7 @@ Slack is the Huntsman collaboration space. Note only does it help keep a history
 
 ## Getting started in the world of Python 
 
-A word of advice. You will often find that the function you have been working on for the past 3 hours has already been created. Make sure to search around online and in the Repo before embarking on reinventing the wheel. you will find that Stackoverflow is your best friend, and the value of copy and pasting error messages into google cannot be stressed enough. Someone will always have encountered your problem before (or one like it) so before stressing, do a quick google search. And remember, answers **do exist** beyond page 1 of the results. 
+A word of advice. You will often find that the function you have been working on for the past 3 hours has already been created. Make sure to search around online and in the Repo before embarking on reinventing the wheel. You will find that Stackoverflow is your best friend, and the value of copy and pasting error messages into google cannot be stressed enough. Someone will always have encountered your problem before (or one like it) so before stressing, do a quick google search. And remember, answers **do exist** beyond page 1 of the results. 
 
 The best practice is not to hard code too many things. It’s easier and more user friendly to create lots of small, flexible functions than one big script that does everything. Break the problem up into a road map of smaller steps (and functions) to complete, and make use of everything python has to offer: dictionaries, functions even classes. You’ll often find what you want to do will fit nicely into one of these categories, so don't try to fit a triangular shaped block into a square hole. 
 
@@ -98,7 +98,7 @@ It is essential to write detailed docstrings. This not only helps others underst
 ```python
 help('ClassName')
 ```
-If you have never seen that class before, this will return all of the attributes, methods and bit and pieces stored in that class. The standard huntsman users for writing docstrings can be found [here](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html). A more complete reference for the google developer documentation style that Huntsman uses can be found [here](https://developers.google.com/style/highlights).  
+If you have never seen that class before, this will return all of the attributes, methods and bit and pieces stored in that class. The standard Huntsman users for writing docstrings can be found [here](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html). A more complete reference for the google developer documentation style [can be found here](https://developers.google.com/style/highlights).  
 
 It is also important to correctly format your code for ease of reading. [Pep8](https://www.python.org/dev/peps/pep-0008/) is the style guide for Python code and it is very easy to conform too, with the help of a few packages. Atom has built in Pep8 formatting, but if you are using Anaconda Navigator with an editor like Spyder or Jupyter, then Autopep8 is probably for you. 
 
