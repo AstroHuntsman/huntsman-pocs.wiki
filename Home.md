@@ -128,7 +128,7 @@ If you get stuck, check out the [full documentation](https://pypi.python.org/pyp
 
 Testing your code is absolutely essential, and it's best to do it earlier on before the problems get too out of hand. Understanding what could go wrong and all the possible errors that your code could give will force you to have a better understanding of what it is capable of. 
 
-What kind of wrong values could you give it? And how will you deal with the error messages should this occur. Always think about the user, navigating your code for the first time. 
+What kind of wrong values could you give it? And how will you deal with the error messages should this occur. Always think about the user, navigating your code for the first time. Aim for high coverage in your tests, by implementing all methods, function *and* all possible options in your methods. 
 
 To get started make sure this call works: 
 
@@ -181,7 +181,9 @@ def test_target_list(imagers):
             assert targets
 ```
 Should something not exist, for example a piece of hardware needs to be connected in order to test the code, then pytest.skip can be used, to skip that test in the session. In this particular example, if we don't find any targets, an assertion error will be given by pytest.  
-</details>  
+</details> 
+
+Remember to always name your test files as test_.py into a subdirectory named 'test'. 
 
 ### Profile Timing
 
