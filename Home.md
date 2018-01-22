@@ -114,7 +114,7 @@ If you get stuck, check out the [full documentation](https://pypi.python.org/pyp
 
 ## Testing
 
-*~ A more extensive introduction to python testing is coming - watch this space ~*
+*A more extensive introduction to python testing is coming - watch this space*
 
 Testing your code is absolutely essential, and it's best to do it earlier on before the problems get too out of hand. Understanding what could go wrong and all the possible errors that your code could give will force you to have a better understanding of what it is capable of. 
 
