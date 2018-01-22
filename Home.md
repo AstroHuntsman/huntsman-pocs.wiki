@@ -91,7 +91,7 @@ The best practice is not to hard code too many things. It’s easier and more us
 
 If you haven’t already, learn how to make the most of the command line. It is often the most pain free way of managing anything.
 
-<details open>
+<details>
 <summary>Want some extra hand tips to start out with? Click here! </summary>
 <br>
 Installing packages from a GitHub repo is easy with pip. To install a package like Gunagala, simply input:
@@ -140,7 +140,48 @@ $ python3 setup.py test
 
 [Pytest](https://docs.pytest.org/en/latest/) is a python testing tool designed to allow you to write unit tests for your code. The beauty of these is that you can write tests that skip known broken sections, and test parts of your code even when hardware is required for full functionality. 
 
-Make test functions as simple as possible so you don't make mistakes in them. It's best to write lots of little ones, so you can pinpoint the sources of error when you run them. You can also make use of fixtures. This will allow you to place everything you need to set up the code for a test in one place, and reproduce a single object like a Camera() many times, even with some differences via parameters. You can also also produce slightly different versions by sending in multiple parameters into the fixture. Check out the full [pytest documentation](https://docs.pytest.org/en/latest/contents.html#toc) for an extensive record of all the features pytest has to offer.  
+Make test functions as simple as possible so you don't make mistakes in them. It's best to write lots of little ones, so you can pinpoint the sources of error when you run them. You can also make use of fixtures. This will allow you to place everything you need to set up the code for a test in one place, and reproduce a single object like a Camera() many times, even with some differences via parameters. You can also also produce slightly different versions by sending in multiple parameters into the fixture. Check out the full [pytest documentation](https://docs.pytest.org/en/latest/contents.html#toc) for an extensive record of all the features pytest has to offer.
+
+<details>
+<summary>Here's an example of a pytest fixture in use. </summary>
+Always start the test code with importing pytest, followed by any modules need in the test, and of course the module you are testing. In this example, we are testing the Huntsman utils hdr code.
+
+Pytest fixture has been used here to create an instance of the create_imagers class. It can also be noted that scope has been set to session, and so the instance will be used for every test in that session.   
+<br>
+
+```python
+import pytest
+import astropy.units as u
+from astropy.coordinates import SkyCoord
+from gunagala.imager import create_imagers
+from huntsman.utils import hdr
+
+@pytest.fixture(scope='session')
+def imagers():
+    return create_imagers()
+
+def test_target_list(imagers):
+    name = 'M6 Toll'
+    base = SkyCoord("16h52m42.2s -38d37m12s")
+
+    for imager_name in imagers:
+        for filter_name in imagers[imager_name].filters:
+            exposure_parameters = {'filter_name': filter_name,
+                                   'shortest_exp_time': 5 * u.second,
+                                   'longest_exp_time': 600 * u.second,
+                                   'num_long_exp': 1,
+                                   'exp_time_ratio': 2.0,
+                                   'snr_target': 5.0}
+            targets = hdr.get_target_list(target_name=name,
+                                          imagers=imagers,
+                                          primary_imager=imager_name,
+                                          base_position=base,
+                                          exposure_parameters=exposure_parameters)
+
+            assert targets
+```
+Should something not exist, for example a piece of hardware needs to be connected in order to test the code, then pytest.skip can be used, to skip that test in the session. In this particular example, if we don't find any targets, an assertion error will be given by pytest.  
+</details>  
 
 ### Profile Timing
 
