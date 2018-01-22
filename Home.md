@@ -56,7 +56,7 @@ Other spiderlings may also be developing at the same time, so it is good practic
 
 ### Branching
 
-Before you change anything in the repo, always make your own branch. This will ensure any changes that you make can be reviewed, tried and tested before any permanent changes are made. This also protects the repo from anything bad happening! Create a new branch of the develop branch, and GitKraken will do the rest. You can switch between branches by checking in and out of the local versions of your branch. When you are happy with your changes, commit those that you want to keep, and then push them to GitHub. 
+Before you change anything in the repo, always make your own branch. This will ensure any changes that you make can be reviewed, tried and tested before any permanent changes are made. This also protects the repo from anything bad happening! Create a new branch off the develop branch, and GitKraken will do the rest. You can switch between branches by checking in and out of the local versions of your branch. When you are happy with your changes, commit those that you want to keep, and then push them to GitHub. 
 
 > Note: It's always best to push your code when it's not broken. If you are still unhappy at the end of the day but want to save it somewhere for safe keeping, create a local copy in a new directory. You can never have too many backups! 
 
@@ -79,7 +79,6 @@ Don't be afraid to make a pull request early. You may find the tips and hints fr
 
 Reviewing each others code not only provides constructive critisism for the developer, but it also helps you to spot and make changes in your own code. Keeping track of an open PR helps give direction when debugging or simply making your code more efficient. Often times the comments made by others will prevent you hitting a mental brick wall.  
  
-
 ### Slack & Trello
 
 Slack is the Huntsman collaboration space. Note only does it help keep a history of suggestions, hints and tips, but it makes sharing files and ideas a breeze. Sign up for free [here](https://slack.com). Trello is a nice addition to slack, which is kept as an open job board. If you find yourself stuck and looking for something to do, there is always a job open here that can be taken on board. You can find trello [here](https://trello.com/).
@@ -130,13 +129,12 @@ $ python3 setup.py test
 
 [Pytest](https://docs.pytest.org/en/latest/) is a python testing tool designed to allow you to write unit tests for your code. The beauty of these is that you can write tests that skip known broken sections, and test parts of your code even when hardware is required for full functionality. 
 
-Make test functions as simple as possible so you don't make mistakes in them. Its best to write lots of little ones, so you can pin point the sources of error when you run them. You can also make use of fixtures. This will allow you to place everything you need to set up the code for a test in one place, and reproduce a single object, like a Camera() many times, even with some differences via parameters. You can also also produce slightly different versions by sending in multiple parameters into the fixture. Check out the full [pytest documentation](https://docs.pytest.org/en/latest/contents.html#toc) for an extensive record of all the features pytest has to offer.  
+Make test functions as simple as possible so you don't make mistakes in them. It's best to write lots of little ones, so you can pinpoint the sources of error when you run them. You can also make use of fixtures. This will allow you to place everything you need to set up the code for a test in one place, and reproduce a single object like a Camera() many times, even with some differences via parameters. You can also also produce slightly different versions by sending in multiple parameters into the fixture. Check out the full [pytest documentation](https://docs.pytest.org/en/latest/contents.html#toc) for an extensive record of all the features pytest has to offer.  
 
 ### Profile Timing
 
 Further into development, you may want to start profiling your code to test for code performance. A good starting place might be this [discussion](https://stackoverflow.com/questions/3045556/how-to-profile-my-code). 
 You may need a few things installed before proceeding with the following example.
-
 
 ```
 $ brew install graphviz
