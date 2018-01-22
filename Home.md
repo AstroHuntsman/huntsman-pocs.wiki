@@ -98,7 +98,7 @@ It is essential to write detailed docstrings. This not only helps others underst
 ```python
 help('ClassName')
 ```
-If you have never seen that class before, this will return all of the attributes, methods and bit and pieces stored in that class. The standard Huntsman users for writing docstrings can be found [here](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html). A more complete reference for the google developer documentation style [can be found here](https://developers.google.com/style/highlights).  
+If you have never seen that class before, this will return all of the attributes, methods and bit and pieces stored in that class. The standard Huntsman uses for writing docstrings can be found [here](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html). A more complete reference for the google developer documentation style [can be found here](https://developers.google.com/style/highlights).  
 
 It is also important to correctly format your code for ease of reading. [Pep8](https://www.python.org/dev/peps/pep-0008/) is the style guide for Python code and it is very easy to conform too, with the help of a few packages. Atom has built in Pep8 formatting, but if you are using Anaconda Navigator with an editor like Spyder or Jupyter, then Autopep8 is probably for you. 
 
