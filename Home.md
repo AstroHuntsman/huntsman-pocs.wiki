@@ -91,6 +91,17 @@ The best practice is not to hard code too many things. It’s easier and more us
 
 If you haven’t already, learn how to make the most of the command line. It is often the most pain free way of managing anything.
 
+<details open>
+<summary>Want some extra hand tips to start out with? Click here! </summary>
+<br>
+Installing packages from a GitHub repo is easy with pip. To install a package like Gunagala, simply input:
+
+```
+$ pip install git+https://github.com/AstroHuntsman/gunagala.git
+```
+To install any package, replace the last command with *git+'your web URL'*
+</details>
+
 ### Documentation and Formatting
 It is essential to write detailed docstrings. This not only helps others understand and use your code, but it will help you coming back to it a week later. Docstrings can even be called by inputing:
 
