@@ -185,7 +185,7 @@ Should something not exist, for example a piece of hardware needs to be connecte
 
 Remember to always name your test files as test_.py into a subdirectory named 'test'.
 
-###Errors 
+### Errors 
 
 Having a firm grasp on the use of errors in python is also a good practice to look into. A good place to start might be [here](https://docs.python.org/3/tutorial/errors.html).
 
