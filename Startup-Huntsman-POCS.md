@@ -27,7 +27,7 @@ source activate huntsman-pocs-env
 
 ## Turn on TheSkyX
 
-Just click on the icon on the control computer.
+Just click on the icon on the control computer. Make sure it connects to the mount.
 
 ## Starting the system
 
