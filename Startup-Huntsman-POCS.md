@@ -25,6 +25,10 @@ source activate huntsman-pocs-env
 > cd $HUNTSMAN_POCS && pip install -r requirements.txt
 >```
 
+## Turn on TheSkyX
+
+Just click on the icon on the control computer.
+
 ## Starting the system
 
 Each of the following items should be run in a separate screen:
