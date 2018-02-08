@@ -80,10 +80,10 @@ pocs.run()
 ### Log files
 To view the running log files do:
 ```
-tail -F $PANDIR/logs/<log_file_name>
+grc tail -F $PANDIR/logs/<log_file_name>
 ```
 
-The `log_file_name` will depend on how you run the program. For the jupyter consoles this will be `ipykernel_launcher.py.log`. You can look in the directory to see the latest file.
+The `log_file_name` will depend on how you run the program. For the jupyter consoles this will be `ipykernel_launcher.py-all.log`. You can look in the directory to see the latest file.
 
 ## Updating the system
 
