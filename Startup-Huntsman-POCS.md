@@ -77,6 +77,18 @@ pocs.initialize()
 pocs.run()
 ```
 
+Current available simulators are:
+* weather (doesn't check if rainy)
+* dome (doesn't send real dome commands like Open/Close)
+* night (I think this will run even during the day)
+* mount
+* camera
+
+Options to send into HuntsmanObservatory initalisation include:
+* take_flats=False (takes twilight flats if it is the right time)
+* with_autoguider=True (uses AutoGuider via TheSKyX)
+* hdr_mode=False (takes a few short exposures before starting the long exposures)
+
 ### Log files
 To view the running log files do:
 ```
