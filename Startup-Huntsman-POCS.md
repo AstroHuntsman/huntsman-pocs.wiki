@@ -36,7 +36,7 @@ Each of the following items should be run in a separate screen:
 **Message forwarder**  
 This is used for forwarding messages between the various components
 ```
-python $POCS/scripts/startup/start_messenger.py
+python $POCS/scripts/run_messaging_hub.py --from_config
 ```
 
 **Mongo**  
