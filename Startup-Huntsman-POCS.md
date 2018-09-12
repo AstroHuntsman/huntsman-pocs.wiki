@@ -56,6 +56,25 @@ load_weather
 start
 ```
 
+**Pyro4 Cameras**
+The RaspberryPi cameras need a server to talk to each other:
+```bash
+cd $POCS
+scripts/pyro_name_server.py
+```
+
+Then each Pi needs to run a copy of the camera server. Log onto the Pi by ip address, start a long-running byobu session, then start the scripts:
+
+```bash
+ssh 10.88.21.xx
+# After login
+byobu
+# In byobu session
+cd /var/huntsman/POCS
+scripts/pyro_camera_server.py
+```
+
+
 **PAWS**  
 If you want to run the website:
 ```
