@@ -63,6 +63,8 @@ cd $PANDIR/PAWS
 python app.py
 ```
 
+Note that if a jupyter notebook is running it will default to port 8888, same as PAWS. PAWS can be started with an optional `--port=8890`.
+
 ### Running in Jupyter Console
 If you want to run Hunstman in a jupyter console do the following inside `jupyter-console`, which should be run from `$HUNTSMAN_POCS`:
 
