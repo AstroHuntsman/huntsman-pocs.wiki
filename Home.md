@@ -96,7 +96,7 @@ In case of facing the following error:
 
 `$ fatal: 'upstream/main_branch_name' is not a commit and a branch 'new_branch_name' can not be created from it`
 
-Just do:
+Try:
 
 `$ git fetch upstream`
 
