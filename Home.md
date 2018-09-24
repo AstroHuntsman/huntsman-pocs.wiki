@@ -100,7 +100,7 @@ Try:
 
 `$ git fetch upstream`
 
-And then try to create your new branch.
+And then create your new branch.
 
 ## GitHub
 GitHub is where all the magic happens, so make use of all of its features. 
