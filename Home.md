@@ -60,7 +60,38 @@ Before you change anything in the repo, always make your own branch. This will e
 
 > Note: It's always best to push your code when it's not broken. If you are still unhappy at the end of the day but want to save it somewhere for safe keeping, create a local copy in a new directory. You can never have too many backups! 
 
- 
+To make your own branch, first `fork` your own copy of the repo. Then you should clone it to your computer:
+
+`$ git clone git@github.com:your_profile/repository_name.git`
+
+To link your local repo to that of the main repository you have to run the following while you are in the repository environment:
+
+`$ git remote add --tags upstream git@github.com:main_repository_profile/repository_name.git`
+
+To make sure it is happened, type:
+
+`$ git remote -v`
+
+To see branches, and the branch that you are in, type the following command:
+
+`$ git branch`
+
+And to change your branch or create a new one, respectively run these lines:
+
+`$ git checkout branch_name`
+
+`$ git checkout -b new_branch_name upstream/main_branch_name`
+
+In case of facing the following error:
+
+`$ fatal: 'upstream/main_branch_name' is not a commit and a branch 'new_branch_name' can not be created from it`
+
+Just do:
+
+`$ git fetch upstream`
+
+And then try to create your new branch.
+
 ## GitHub
 GitHub is where all the magic happens, so make use of all of its features. 
 
