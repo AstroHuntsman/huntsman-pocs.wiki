@@ -60,9 +60,19 @@ Before you change anything in the repo, always make your own branch. This will e
 
 > Note: It's always best to push your code when it's not broken. If you are still unhappy at the end of the day but want to save it somewhere for safe keeping, create a local copy in a new directory. You can never have too many backups! 
 
-To make your own branch, first `fork` your own copy of the repo. Then you should clone it to your computer:
+To make your own branch, first `fork` the repo. If you have not done that, it is needed to add your computer SSH key to your GitHub profile before you clone the repo to your computer. You are able to reach this SSH key by following commands:
 
-`$ git clone git@github.com:your_profile/repository_name.git`
+`$ ssh-keygen`
+
+`$ cat .ssh/id_rsa.pub`
+
+When you ran the above command, the SSH key will be showed in the terminal. Then on your GitHub profile, `setting>SSH and GPG keys`, create a new SSH key and paste the SSH key there. 
+
+Then you should clone the forked repo to your computer:
+
+`$ git clone git@github.com:your_profile_name/repository_name.git`
+
+If you can not 
 
 To link your local repo to that of the main repository you have to run the following while you are in the repository environment:
 
