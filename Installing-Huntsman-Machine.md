@@ -70,11 +70,14 @@ brew install bzip2
 brew install swig
 brew install cfitsio
 brew install gcc
+brew install gphoto2
 ```
 >Note: when installing cairo using homebrew, you may have to set the PKG_CONFIG_PATH environment variable manually. To do this, copy and paste:
 >```
 >export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/opt/X11/lib/pkgconfig
 >```
+
+> Note 2: `gphoto2` is not used by Huntsman, but it is needed in order for the POCS test suite to run successfully.
 
 **astrometry.net**  
 Install astrometry.net as per the [instructions](http://astrometry.net/doc/build.html#build).
