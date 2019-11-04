@@ -182,6 +182,7 @@ from datetime import datetime
 # Set the number of exposures to take.
 number_exposures = 200
 ```
+```
 # Set the exposure time in seconds.
 exposure_time = 30
 ```
