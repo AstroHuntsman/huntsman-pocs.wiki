@@ -186,9 +186,9 @@ for i in range(number_exposures):
 ```
 Park the mount when finishing:
 Option 1:
-`observatory.park()`
+```observatory.park()```
 Option 2:
-`mount.park()`
+```mount.park()```
 
 ### Method 2: POCS Shell
 
