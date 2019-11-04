@@ -113,6 +113,7 @@ The Pyro Camera Servers are run in `PiCams` byobu window, which should have one 
 cd $HUNTSMAN_POCS
 scripts/pyro-camera-server.py
 ```
+To start all camera servers at once you can use shift-F9 to enter a command for all of the panes in the current byobu window.
 
 To stop a camera server select the corresponding pane and `Ctrl-c`.
 
@@ -123,12 +124,23 @@ The detailed logs for each distributed camera controller are displayed in the `P
 cd $PANLOG
 grc tail -F -n 1000 pyro_camera_server.py-all.log 
 ```
+Again it can be useful to use shift-F9 to start all the log viewing at once.
+
+## POCS logs
+
+The main POCS logs are displayed in the right pane of the `POCS` byobu window. If they are not already being display then start the log viewing by selecting the pane and entering:
+```
+cd $PANLOG
+grc tail -F -n 1000 ipython-all.log
+```
 
 ## Run POCS
 
 ### Method 1: IPython
 
-#### Import the main libraries to run Huntsman:
+If it's not already running start IPython in the lower left pane of the `POCS` byobu window with `ipython`.
+
+#### Import the necessary libraries:
 ```
 from pocs.mount import create_mount_from_config
 from pocs.scheduler import create_scheduler_from_config 
@@ -138,26 +150,65 @@ from pocs.core import POCS
 from huntsman.utils import load_config
 ```
 
-#### Set up the configuration for cameras and mount:
+#### Load Huntsman configuration
 ```
 config = load_config()
+```
+This will load the Huntsman configuration from $HUNTSMAN_POCS/conf_files/huntsman.yaml` and `$HUNTSMAN_POCS/conf_files/huntsman_local.yaml`. `huntsman.yaml` contains the Huntsman defaults (and should not be edited) while any sections present in `huntsman_local.yaml` will override the corresponding sections in `huntsman.yaml`.
+
+#### Create cameras
+```
 cameras = create_cameras_from_config()
+```
+This creates a dictionary of `Camera` instances for all locally connected and/or distributed cameras. The step will initialise the hardware of each camera in turn, which can take a long time (several minutes). You can follow the progress in the POCS log and Pyro Camera Server logs.
+
+### Create mount
+```
 mount = create_mount_from_config(config)
 mount.initialize()
 ```
+The creates the connection to TheSkyX that is used to control the telescope mount, and initialises it.
 
-#### Create the scheduler and observatory instances and initialize POCS:
+#### Create the scheduler
 ```
 scheduler = create_scheduler_from_config(config)
+```
+
+#### Create the observatory
+```
 observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler)
-pocs = POCS(observatory, simulator=['power', 'weather'])
+```
+
+### Create POCS
+```
+pocs = POCS(observatory, simulator=['power',])
 pocs.initialize()
 ```
+The `simulator` argument is a list of hardware subsystems that should be replaced by simulators. For Huntsman we need to use the 'power' simulator because unlike PANOPTES we do not have a mains power supply monitor (yet). Other occasionally useful options that can be added to the list are 'night' (forces POCS to act as if its always nighttime to allow daytime testing) and 'weather' (ignores weather data and pretends the weather is always suitable for observing).
 
 #### Run POCS:
 ```
 pocs.run()
 ```
+This starts automated observing mode. Once running the only way to stop POCS is via POCS Shell, or by `Ctrl-c` in the IPython session where `pocs.run()` was called.
+
+#### Park Huntsman
+```
+pocs.park()
+```
+When running POCS should automatically park at the end of the night, or if the weather becomes unsuitable. If you have stopped POCS and need to manually park Huntsman however this is the command to do it. 
+
+At the moment this only parks the mount, it does not close the dome shutter or rotate the dome to the park position. To close the dome shutter use the Musca GUI, and to park the dome at the correct position use the Dome tab in TheSkyX. After the mount has finished parking click 'GotoAz' and enter 30 degrees. Once the dome has rotated into position click 'Park' to ensure it stays put.
+
+#### Power down
+```
+pocs.power_down()
+```
+This command will park the mount (and, once implemented, the dome) then disconnect from TheSkyX.
+
+#### Clean up
+
+To close connections to all hardware and start afresh first park (or power down) and then exist the IPython session with `Ctrl-d`. It is not normally necessary to shut down either the Camera Servers or the Name Server. These can be left running unless there is a need to update the software, or a problem with a camera.
 
 ### Method 2: POCS Shell
 
