@@ -70,18 +70,52 @@ This will bring up the Musca GUI, which should show a status of 'Connected'.
 
 ![Musca GUI](images/Musca-GUI.png)
 
-Using the buttons on the Musca GUI it is possible to manually open or close the dome shutter. **Note that Musca contains a watchdog timer that will automatically close the dome shutter after 10 minutes if no 'Keep_dome_open' message is received. It is not possible to set these messages with the current version of the GUI.**
+Using the buttons on the Musca GUI it is possible to manually open or close the dome shutter.
+
+**Note that Musca contains a watchdog timer that will automatically close the dome shutter after 10 minutes if no 'Keep_dome_open' message is received. It is not possible to send these messages with the current version of the GUI.**
 
 # Starting huntsman-pocs
 
 ## SSH into the main control computer
 
+Connect to the main control computer via SSH as user `huntsman`, i.e. `ssh -Y huntsman@<IP address>`. The IP address and password are in the Huntsman Device Info document.
 
 ## Connect to the byobu session
 
+One logged in to the main control computer join the byobu session by entering `byobu`.
+
+byobu is a modern frontend for tmux/screen that enables persistent terminal sessions with multiple screens and panes. During Huntsman observing there will normally be 3 main windows, listed at the bottom of the terminal, named `POCS`, `PiLogs` and `PiCams`. Use F3/F4 to cycle through the windows, and `Ctrl-a` then an arrow key to move between panes within windows.
+
+For working on config files, etc., it is recommended to create a new window (F2) to use as your personal working space, and rename it accordingly (F8). There are numerous guides to byobu on the internet, e.g. [this cheatsheet](https://gist.github.com/devhero/7b9a7281db0ac4ba683f).
+
 ## Pyro Name Server
 
+The Pyro Name Server runs on the main control computers and is used by POCS to discover and connect to the distributed camera controllers (Raspberry Pi's). The name server needs to be running when the camera servers on the camera controllers are started or stopped.
+
+The Pyro Name Server is normally run in a small pane in the top left of the POCS window. If it is not already running select the correct pane, then start it with
+```
+cd $HUNTSMAN_POCS
+scripts/pyro_name_server.py
+```
+
+It should not normally be necessary to restart the Name Server but if you do select its pane and `Ctrl-c` to stop it, then run `scripts/pyro_name_server.py` to start it again.
+
 ## Pyro Camera Servers
+
+The Pyro Camera Servers run on each of the distributed camera controller (Raspberry Pi's) and enable POCS to issue commands to the remote cameras. The Camera Servers for the cameras that you wish to use need to be running before starting POCS.
+
+When a Camera Server starts it registers with the Name Server, and when the Camera Server is stopped it deregisters from the Name Server. During startup POCS queries the Name Server for a list of registered cameras and will only use those.
+
+To disable a camera (e.g. due to a hardware fault) you just need to stop its Camera Server before starting POCS.
+
+The Pyro Camera Servers are run in `PiCams` byobu window, which should have one pane for each camera controller. To start a Camera Server select the corresponding pane, and if necessary SSH into the camera controller (`ssh <hostname>.local`, hostnames listed in the Huntsman Device Info document), and start/join a byobu session (`byobu`).  Then start the camera controller with:
+```
+cd $HUNTSMAN_POCS
+scripts/pyro-camera-server.py
+```
+
+To stop a camera server select the corresponding pane and `Ctrl-c`.
+
 
 ## Pyro Camera Logs
 
