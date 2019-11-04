@@ -128,7 +128,7 @@ grc tail -F -n 1000 pyro_camera_server.py-all.log
 
 ### Method 1: IPython
 
-Importing the main libraries to run Huntsman:
+Import the main libraries to run Huntsman:
 ```
 from pocs.mount import create_mount_from_config
 from pocs.scheduler import create_scheduler_from_config 
@@ -138,7 +138,7 @@ from pocs.core import POCS
 from huntsman.utils import load_config
 ```
 
-Setting up the configuration for cameras and mount:
+Set up the configuration for cameras and mount:
 ```
 config = load_config()
 cameras = create_cameras_from_config()
@@ -154,7 +154,7 @@ pocs = POCS(observatory, simulator=['power', 'weather'])
 pocs.initialize()
 ```
 
-Autofocusing the cameras created above:
+Autofocus the cameras created above:
 
 ```
 focus_events = observatory.autofocus_cameras()
@@ -169,8 +169,12 @@ for i, event in enumerate(focus_events):
 
 Defocus manually a certain number of encoder units from the autofocus position found above:
 ```
+defocus_units = 20
+```
+
+```
 for camera in cameras.values():
-    camera.focuser.move_by(20)
+    camera.focuser.move_by(defocus_units)
 ```
 
 Take a given number of exposures with all of the cameras at the same time, where each exposure is saved into the corresponding directory for each camera, and with a timestamp in their names to avoid overwriting. The latter is useful when taking many consecutive exposures, specially in the Huntsman Exoplanet Mode.
