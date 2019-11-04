@@ -193,7 +193,8 @@ number_exposures = 200
 exposure_time = 30
 ```
 ```
-# Get the date for the night and name the directory where the data is going to be saved.
+'''Get the date for the night,
+and name the directory where the data is going to be saved.'''
 night_date = datetime.utcnow().isoformat()[0:10]
 data_directory = f"data_{night_date}"
 ```
