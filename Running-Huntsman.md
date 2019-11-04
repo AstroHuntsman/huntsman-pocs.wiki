@@ -55,7 +55,7 @@ Click the Dome button to open the Dome tab. If the Dome status is 'Not Connected
 
 ### Mount
 
-Click the Telescope button to open the telescope mount tab. If the mount status is 'Not Connected' click 'Start Up' button bring up the drop down menu and click Connect Telescope. The status should be 'Parked'. If the status is something else park the mount for now by clocking the 'Shut Down' button to bring up the drop down menu and click Park.
+Click the Telescope button to open the telescope mount tab. If the mount status is 'Not Connected' click the 'Start Up' button to bring up the drop down menu and click Connect Telescope. The status should be 'Parked'. If the status is something else park the mount for now by clicking the 'Shut Down' button to bring up the drop down menu and click Park.
 
 ## Dome Shutter
 
