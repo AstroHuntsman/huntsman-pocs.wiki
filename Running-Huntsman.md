@@ -116,8 +116,13 @@ scripts/pyro-camera-server.py
 
 To stop a camera server select the corresponding pane and `Ctrl-c`.
 
-
 ## Pyro Camera Logs
+
+The detailed logs for each distributed camera controller are displayed in the `PiLogs` byobu windows, which should have one pane for each camera controller, in the same order as in the `PiCams` window. If you need to (re)start the log viewers then select the required pane, if necessary SSH into the camera controller (`ssh <hostname>.local`), and start the log viewing with:
+```
+cd $PANLOG
+grc tail -F -n 1000 pyro_camera_server.py-all.log 
+```
 
 ## Run POCS
 
