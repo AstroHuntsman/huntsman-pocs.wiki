@@ -28,8 +28,8 @@ Huntsman has its own weather station (AAG CloudWatcher with anemometer) to enabl
 
 * [AAT Weather Data](http://aat-ops.anu.edu.au/AATdatabase/met.html)
 * [2.3m/SkyMapper weather data](https://www.mso.anu.edu.au/metdata/)
-* [Bureau of Meteorology](http://www.bom.gov.au/)
-* [Weatherzone](https://www.weatherzone.com.au/)
+* [Bureau of Meteorology](https://weather.bom.gov.au/location/r66nhfc-coonabarabran#radarMap)
+* [Weatherzone](https://www.weatherzone.com.au/nsw/cw-slopes-plains/coonabarabran)
 
 ## Power
 
