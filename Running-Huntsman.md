@@ -176,7 +176,7 @@ scheduler = create_scheduler_from_config(config)
 
 #### Create the observatory
 ```
-observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler)
+observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler, with_autoguider=True)
 ```
 
 #### Create POCS
