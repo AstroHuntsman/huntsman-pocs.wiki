@@ -57,6 +57,39 @@ Click the Dome button to open the Dome tab. If the Dome status is 'Not Connected
 
 Click the Telescope button to open the telescope mount tab. If the mount status is 'Not Connected' click 'Start Up' button bring up the drop down menu and click Connect Telescope. The status should be 'Parked'. If the status is something else park the mount for now by clocking the 'Shut Down' button to bring up the drop down menu and click Park.
 
+## Dome Shutter
+
+The Huntsman dome shutter is controlled by a microcontroller attached to the dome called Musca (a 'fly on the wall'). In normal operation this should be controlled by POCS (not yet, at the time of writing), but there is also a Tcl/Tk GUI app which can be used to manually open or close the shutter or check on the status of the dome battery and its solar charger.
+
+To use this connect to the main control computer via VNC and, if the GUI is not already running, open a terminal window and enter: 
+```
+cd /var/huntsman
+wish Musca_huntsman.tcl &
+```
+This will bring up the Musca GUI, which should show a status of 'Connected'.
+
+![Musca GUI](images/Musca-GUI.png)
+
+Using the buttons on the Musca GUI it is possible to manually open or close the dome shutter. **Note that Musca contains a watchdog timer that will automatically close the dome shutter after 10 minutes if no 'Keep_dome_open' message is received. It is not possible to set these messages with the current version of the GUI.**
+
+# Starting huntsman-pocs
+
+## SSH into the main control computer
+
+
+## Connect to the byobu session
+
+## Pyro Name Server
+
+## Pyro Camera Servers
+
+## Pyro Camera Logs
+
+## Run POCS
+
+### Method 1: IPython
+
+### Method 2: POCS Shell
 
 # Troubleshooting
 
