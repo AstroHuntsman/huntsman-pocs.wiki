@@ -193,8 +193,8 @@ number_exposures = 200
 exposure_time = 30
 ```
 ```
-'''Get the date for the night,
-and name the directory where the data is going to be saved.'''
+# Get the date for the night, and name the
+# directory where the data will be saved.
 night_date = datetime.utcnow().isoformat()[0:10]
 data_directory = f"data_{night_date}"
 ```
@@ -205,7 +205,8 @@ for i in range(number_exposures):
     for camera in cameras.values():
         timestamp = datetime.utcnow().isoformat()
         name = f"/var/huntsman/data_directory/{camera.uid}/{timestamp}.fits"
-        exposure_events.append(camera.take_exposure(seconds=exposure_time, filename=name))
+        exposure_events.append(camera.take_exposure(seconds=exposure_time,
+                                                    filename=name))
         print(f"Exposure {name} started.")
     for e in exposure_events:
         e.wait() 
