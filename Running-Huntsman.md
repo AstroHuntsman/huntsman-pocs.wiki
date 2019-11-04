@@ -156,14 +156,15 @@ pocs.initialize()
 
 Autofocusing the cameras created above:<br/>
 `focus_events = observatory.autofocus_cameras()`
-
+<br/>
+Check for the status of focusing for each camera:
 ```
 for i, event in enumerate(focus_events):
     event.wait()
     print(f"{i+1} cameras finished.")
 ```
 
-Defocusing manually a certain number of encoder units from the autofocus position found above:
+Defocus manually a certain number of encoder units from the autofocus position found above:
 ```
 for camera in cameras.values():
     camera.focuser.move_by(20)
@@ -184,10 +185,10 @@ for i in range(number_exposures):
     for e in exposure_events:
         e.wait() 
 ```
-Park the mount when finishing:
-Option 1:
+Park the mount when the observation finishes:<br/>
+Option 1:<br/>
 ```observatory.park()```
-Option 2:
+Option 2:<br/>
 ```mount.park()```
 
 ### Method 2: POCS Shell
