@@ -6,7 +6,7 @@
 focus_events = observatory.autofocus_cameras()
 ```
 
-Check for the status of focusing for each camera, waiting for each event to finish:
+### Check for the status of focusing for each camera, waiting for each event to finish:
 ```
 for i, event in enumerate(focus_events):
     event.wait()
