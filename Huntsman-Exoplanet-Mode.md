@@ -1,4 +1,4 @@
-Once POCS is initialized, we can proceed to take some exposures with Huntsman. The Huntsman Telescope uses the telescope defocusing technique in order to increase the photometric precision of observations, so the first step is to autofocus the cameras and then defocusing a given number of encoder units from that autofocus position.
+# Focusing of cameras.
 
 Autofocus the cameras created above:
 
@@ -12,6 +12,10 @@ for i, event in enumerate(focus_events):
     event.wait()
     print(f"{i+1} cameras finished.")
 ```
+
+## Manual defocusing of cameras.
+
+Once POCS is initialized, we can proceed to take some exposures with Huntsman. The Huntsman Telescope uses the telescope defocusing technique in order to increase the photometric precision of observations, so the first step is to autofocus the cameras and then defocusing a given number of encoder units from that autofocus position.
 
 Defocus manually a certain number of encoder units from the autofocus position found above:
 ```
