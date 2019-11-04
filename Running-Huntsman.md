@@ -177,10 +177,13 @@ Take a given number of exposures with all of the cameras at the same time, where
 ```
 # Import datetime to insert a timestamp in each image.
 from datetime import datetime
+
 # Set the number of exposures to take.
 number_exposures = 200
+
 # Set the exposure time in seconds.
 exposure_time = 30
+
 for i in range(number_exposures):
     print(f"Starting exposures {i+1} of {number_exposures}")
     exposure_events = []
