@@ -63,7 +63,8 @@ for i in range(number_exposures):
     for e in exposure_events:
         e.wait() 
 ```
-Park the mount when the observation finishes:
+
+### Park the mount when the observation finishes:
 <br/>
 <br/>
 Option 1:
