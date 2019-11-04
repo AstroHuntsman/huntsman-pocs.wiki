@@ -31,7 +31,7 @@ for camera in cameras.values():
 
 ## Start exoplanet observation
 
-Take a given number of exposures with all of the cameras at the same time, where each exposure is saved into the corresponding directory for each camera, and with a timestamp in their names to avoid overwriting. The latter is useful when taking many consecutive exposures, specially in the Huntsman Exoplanet Mode.
+We need to give a number of exposures to take with all of the cameras at the same time, where each exposure is saved into a directory with the name of each camera. We also need to give an identifier for each image name (i.e. a timestamp) in order to avoid overwriting. This is useful when taking many consecutive exposures with short exposure times, specially in this Exoplanet Mode.
 ```
 # Import datetime to insert a timestamp in each image.
 from datetime import datetime
