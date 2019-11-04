@@ -1,6 +1,6 @@
 # Focusing of cameras.
 
-Autofocus the cameras created above:
+### Autofocus the cameras created above:
 
 ```
 focus_events = observatory.autofocus_cameras()
