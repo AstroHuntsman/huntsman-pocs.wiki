@@ -154,7 +154,7 @@ pocs = POCS(observatory, simulator=['power', 'weather'])
 pocs.initialize()
 ```
 
-Autofocusing the cameras created above:
+Autofocusing the cameras created above:<br/>
 `focus_events = observatory.autofocus_cameras()`
 
 ```
