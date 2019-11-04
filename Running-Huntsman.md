@@ -172,15 +172,19 @@ for camera in cameras.values():
 
 Take a given number of exposures with all of the cameras at the same time, where each exposure is saved into the corresponding directory for each camera, and with a timestamp in their names to avoid overwriting. The latter is useful when taking many consecutive exposures, specially in the Huntsman Exoplanet Mode.
 ```
+# Import datetime to insert a timestamp in each image.
 from datetime import datetime
+# Set the number of exposures to take.
 number_exposures = 200
+# Set the exposure time in seconds.
+exposure_time = 30
 for i in range(number_exposures):
     print(f"Starting exposures {i+1} of {number_exposures}")
     exposure_events = []
     for camera in cameras.values():
         timestamp = datetime.utcnow().isoformat()
         name = f"/var/huntsman/data191027/{camera.uid}/{timestamp}.fits"
-        exposure_events.append(camera.take_exposure(seconds=30, filename=name))
+        exposure_events.append(camera.take_exposure(seconds=exposure_time, filename=name))
         print(f"Exposure {name} started.")
     for e in exposure_events:
         e.wait() 
