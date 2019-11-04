@@ -208,7 +208,7 @@ This command will park the mount (and, once implemented, the dome) then disconne
 
 #### Clean up
 
-To close connections to all hardware and start afresh first park (or power down) and then exist the IPython session with `Ctrl-d`. It is not normally necessary to shut down either the Camera Servers or the Name Server. These can be left running unless there is a need to update the software, or a problem with a camera.
+To close connections to all hardware and start afresh first park (or power down) and then exit the IPython session with `Ctrl-d`. It is not normally necessary to shut down either the Camera Servers or the Name Server. These can be left running unless there is a need to update the software, or a problem with a camera.
 
 ### Method 2: POCS Shell
 
