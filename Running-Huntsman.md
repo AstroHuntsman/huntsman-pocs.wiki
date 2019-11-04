@@ -155,9 +155,12 @@ pocs.initialize()
 ```
 
 Autofocusing the cameras created above:
-````focus_events = observatory.autofocus_cameras()````
 
-Check for the status of focusing for each camera:
+```
+focus_events = observatory.autofocus_cameras()
+```
+
+Check for the status of focusing for each camera, waiting for each event to finish:
 ```
 for i, event in enumerate(focus_events):
     event.wait()
@@ -190,10 +193,14 @@ for i in range(number_exposures):
         e.wait() 
 ```
 Park the mount when the observation finishes:<br/>
-Option 1:<br/>
-```observatory.park()```<br/>
-Option 2:<br/>
-```mount.park()```
+Option 1:
+```
+observatory.park()
+```
+Option 2:
+```
+mount.park()
+```
 
 ### Method 2: POCS Shell
 
