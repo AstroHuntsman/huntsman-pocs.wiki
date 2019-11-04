@@ -138,7 +138,7 @@ grc tail -F -n 1000 ipython-all.log
 
 ### Method 1: IPython
 
-If it's not already running start IPython in the lower left pane of the `POCS` byobu window with `ipython`.
+If it's not already running start IPython in the lower left panel of the `POCS` byobu window with `ipython`.
 
 #### Import the necessary libraries:
 ```
