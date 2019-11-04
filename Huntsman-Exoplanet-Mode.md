@@ -1,4 +1,4 @@
-# Focusing of cameras.
+## Focusing of cameras.
 
 ### Autofocus the cameras created above:
 
@@ -28,6 +28,8 @@ defocus_units = 20
 for camera in cameras.values():
     camera.focuser.move_by(defocus_units)
 ```
+
+## Start exoplanet observation
 
 Take a given number of exposures with all of the cameras at the same time, where each exposure is saved into the corresponding directory for each camera, and with a timestamp in their names to avoid overwriting. The latter is useful when taking many consecutive exposures, specially in the Huntsman Exoplanet Mode.
 ```
