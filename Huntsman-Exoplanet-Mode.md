@@ -65,7 +65,7 @@ for i in range(number_exposures):
 ```
 
 ### Park the mount when the observation finishes:
-<br/>
+
 Option 1:
 ```
 observatory.park()
