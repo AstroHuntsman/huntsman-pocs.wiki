@@ -162,7 +162,7 @@ cameras = create_cameras_from_config()
 ```
 This creates a dictionary of `Camera` instances for all locally connected and/or distributed cameras. The step will initialise the hardware of each camera in turn, which can take a long time (several minutes). You can follow the progress in the POCS log and Pyro Camera Server logs.
 
-### Create mount
+#### Create mount
 ```
 mount = create_mount_from_config(config)
 mount.initialize()
@@ -179,7 +179,7 @@ scheduler = create_scheduler_from_config(config)
 observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler)
 ```
 
-### Create POCS
+#### Create POCS
 ```
 pocs = POCS(observatory, simulator=['power',])
 pocs.initialize()
