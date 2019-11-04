@@ -154,7 +154,7 @@ from huntsman.utils import load_config
 ```
 config = load_config()
 ```
-This will load the Huntsman configuration from $HUNTSMAN_POCS/conf_files/huntsman.yaml` and `$HUNTSMAN_POCS/conf_files/huntsman_local.yaml`. `huntsman.yaml` contains the Huntsman defaults (and should not be edited) while any sections present in `huntsman_local.yaml` will override the corresponding sections in `huntsman.yaml`.
+This will load the Huntsman configuration from `$HUNTSMAN_POCS/conf_files/huntsman.yaml` and `$HUNTSMAN_POCS/conf_files/huntsman_local.yaml`. `huntsman.yaml` contains the Huntsman defaults (and should not be edited) while any sections present in `huntsman_local.yaml` will override the corresponding sections in `huntsman.yaml`.
 
 #### Create cameras
 ```
