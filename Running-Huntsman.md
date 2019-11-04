@@ -169,10 +169,12 @@ for i, event in enumerate(focus_events):
 
 Defocus manually a certain number of encoder units from the autofocus position found above:
 ```
+# Number of encoder units to move from the autofocus position.
 defocus_units = 20
 ```
 
 ```
+# Defocus the given number of encoder units in each camera.
 for camera in cameras.values():
     camera.focuser.move_by(defocus_units)
 ```
