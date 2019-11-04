@@ -128,7 +128,7 @@ grc tail -F -n 1000 pyro_camera_server.py-all.log
 
 ### Method 1: IPython
 
-Import the main libraries to run Huntsman:
+#### Import the main libraries to run Huntsman:
 ```
 from pocs.mount import create_mount_from_config
 from pocs.scheduler import create_scheduler_from_config 
@@ -138,7 +138,7 @@ from pocs.core import POCS
 from huntsman.utils import load_config
 ```
 
-Set up the configuration for cameras and mount:
+#### Set up the configuration for cameras and mount:
 ```
 config = load_config()
 cameras = create_cameras_from_config()
@@ -146,7 +146,7 @@ mount = create_mount_from_config(config)
 mount.initialize()
 ```
 
-Create the scheduler and observatory instances and initialize POCS:
+#### Create the scheduler and observatory instances and initialize POCS:
 ```
 scheduler = create_scheduler_from_config(config)
 observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler)
@@ -154,7 +154,7 @@ pocs = POCS(observatory, simulator=['power', 'weather'])
 pocs.initialize()
 ```
 
-Run POCS:
+#### Run POCS:
 ```
 pocs.run()
 ```
