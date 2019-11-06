@@ -41,6 +41,25 @@ For observing all of the outputs should be ON, except for the currently unused A
 
 If it is necessary to power cycle part of Huntsman it can be done my selecting 'Reboot' from the Plug Control drop down menu.
 
+## DomePi
+
+Connect to the Dome Pi (huntsmanpi010) via SSH as user `huntsman`, i.e. `ssh -Y huntsman@<IP address>`. The IP address and password are in the Huntsman Device Info document. Once logged in to the Dome Pi join the byobu session by entering `byobu`.
+
+The byobu session should consists of a screen split horizontally into two panes. The top pane is used to start the python gRPC server that communicates with TheSkyX. It will display both `notice` level log messages from the dome control logger as well as `warning` level log messages from the server logger in the terminal. If you need to restart the dome server it can be done using the following commands:
+```
+cd ~/huntsman-dome/domehunter/gRPC-server/
+python huntsman_dome_server.py -r
+```
+Here the `-r` tells the server to start in "real hardware" mode, you could also add a `-l` to enable debugging lights. To get help and a full description of command line options for the server use:
+```
+python huntsman_dome_server.py -h
+```
+The dome control and server loggers also log to files at the lowest log level (`debug`). These can be found in `~/huntsman-dome/domehunter/logs/` as `domepi_*.log` and `server_log_yyyy_mm_dd.log` where the `yyyy_mm_dd` represents a date. The lower byobu pane is used to to display the lower level log messages from the server, which is useful for understanding the communication from TheSkyX and the server. The server log display can be set up by entering the follow commands:
+```
+cd ~/huntsman-dome/domehunter/logs/
+tail -F -n 1000 server_log_yyyy_mm_dd.log
+```
+
 ## TheSkyX
 
 Connect to the main control computer via VNC (IP address and account details in the Hardware Device Info document). If TheSkyX is not already running click the 'X' icon to start it.
@@ -82,7 +101,7 @@ Connect to the main control computer via SSH as user `huntsman`, i.e. `ssh -Y hu
 
 ## Connect to the byobu session
 
-One logged in to the main control computer join the byobu session by entering `byobu`.
+Once logged in to the main control computer join the byobu session by entering `byobu`.
 
 byobu is a modern frontend for tmux/screen that enables persistent terminal sessions with multiple screens and panes. During Huntsman observing there will normally be 3 main windows, listed at the bottom of the terminal, named `POCS`, `PiLogs` and `PiCams`. Use F3/F4 to cycle through the windows, and `Ctrl-a` then an arrow key to move between panes within windows.
 
