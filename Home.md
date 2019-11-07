@@ -43,6 +43,20 @@ Should anything ever go wrong, you can always ask the doctor!
 $ brew doctor
 ```
 
+POCS uses [FPACK](https://heasarc.gsfc.nasa.gov/fitsio/fpack/) to compress raw images. Here is how you compile the relevant binaries:
+
+```
+brew uninstall cfitsio
+curl "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio_latest.tar.gz" -o cfitsio_latest.tar.gz
+tar xzvf cfitsio_latest.tar.gz
+cd cfitsio-3\t
+./configure --prefix=/usr/local
+make
+make fpack
+make funpack
+make install
+```
+
 ### GitKraken
 
 GitKraken is the easiest way to manage your development environment, by providing a very handy GUI for creating branches, pushing code from your local copy of the repo to the remote, and pulling down changes. You can learn all about this system [here](http://nvie.com/posts/a-successful-git-branching-model/ ). 
