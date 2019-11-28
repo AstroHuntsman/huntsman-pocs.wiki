@@ -250,4 +250,5 @@ If that doesn't work (e.g. because of a HTTPError), then you can try and downloa
 from astropy.utils.iers import IERS_A_URL_MIRROR
 download_file(IERS_A_URL_MIRROR, cache=True)
 ```
+You may find additional information [here](https://github.com/astropy/astropy/issues/9499).
 
