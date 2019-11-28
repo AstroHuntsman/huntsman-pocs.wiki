@@ -233,3 +233,21 @@ To close connections to all hardware and start afresh first park (or power down)
 
 # Troubleshooting
 
+## Old IERS A file
+
+When running POCs, you may encounter a warning that looks like: 
+```
+Interpolating from IERS_auto using predictive values that are more than 30 days old
+```
+This is problematic as it means Huntsman does not know what time it is and can therefore behave unexpectedly. To fix this, ensure that the latest version of astropy is installed. You can then try and manually download the IERS files:
+```
+from astropy.utils.data import download_file
+from astropy.utils.iers import IERS_A_URL
+download_file(IERS_A_URL, cache=True)
+```
+If that doesn't work (e.g. because of a HTTPError), then you can try and download from a mirror instead:
+```
+from astropy.utils.iers import IERS_A_URL_MIRROR
+download_file(IERS_A_URL_MIRROR, cache=True)
+```
+
