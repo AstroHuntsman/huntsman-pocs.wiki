@@ -1,3 +1,6 @@
+# _THESE INSTRUCTIONS ARE OUTDATED AND HAVE BEEN SUPERSEDED BY [THIS PAGE](https://github.com/AstroHuntsman/huntsman-pocs/wiki/Running-Huntsman). DO NOT USE THESE INSTRUCTIONS TO START UP HUNTSMAN. THIS PAGE HAS BEEN RETAINED FOR REFERENCE ONLY._
+
+
 # Starting Huntsman POCS
 
 There are a few items that should be initially started. It's best to do this in something like 
