@@ -233,6 +233,46 @@ To close connections to all hardware and start afresh first park (or power down)
 
 # Troubleshooting
 
+## Checkout alternative branch
+
+```
+cd $POCS/../huntsman-pocs
+git remote add lspitler https://github.com/lspitler/huntsman-pocs.git
+git fetch lspitler
+git checkout flat_field_debug
+python setup.py develop
+```
+
+Be sure to set back to default:
+
+```
+cd $POCS/../huntsman-pocs
+git checkout origin develop
+git pull origin develop
+python setup.py develop
+```
+
+## Setting observing time to test different POCS states
+
+From command line can set to just before evening twilight calibration sequence (time UTC):
+```
+export POCS_TIME="2019-12-13 09:30:00"
+```
+
+*Remember* to unset this environment variable when finished:
+```
+unset POCS_TIME
+```
+
+Can also set/unset from e.g. jupyter notebook or ipython:
+```
+import os
+os.environ['POCSTIME'] = "2019-12-13 09:30:00"
+
+#and unset
+del os.environ['POCSTIME']
+```
+
 ## Old IERS A file
 
 When running POCs, you may encounter a warning that looks like: 
