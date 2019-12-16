@@ -233,6 +233,30 @@ To close connections to all hardware and start afresh first park (or power down)
 
 # Troubleshooting
 
+## Quick setup and run command sequence
+
+The following in an ipython session will setup and run POCS. Uncomment `os.environ` command to trick POCS into thinking it is time for evening twilight flats.
+
+```python
+from pocs.mount import create_mount_from_config
+from pocs.scheduler import create_scheduler_from_config
+from huntsman.camera import create_cameras_from_config
+from huntsman.observatory import HuntsmanObservatory 
+from pocs.core import POCS
+from huntsman.utils import load_config
+import os
+config = load_config()
+# os.environ['POCSTIME'] = "2019-12-13 09:30:00"
+cameras = create_cameras_from_config() 
+mount = create_mount_from_config(config)  
+mount.initialize()
+scheduler = create_scheduler_from_config(config) 
+observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler, with_autoguider=True, take_flats=True) 
+pocs = POCS(observatory, simulator=['power','weather']) 
+pocs.initialize()
+pocs.run()    
+```
+
 ## Checkout alternative branch
 
 ```
