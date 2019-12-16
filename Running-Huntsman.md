@@ -246,7 +246,7 @@ from pocs.core import POCS
 from huntsman.utils import load_config
 import os
 config = load_config()
-# os.environ['POCSTIME'] = "2019-12-13 09:30:00"
+os.environ['POCSTIME'] = "2019-12-13 09:35:00"
 cameras = create_cameras_from_config() 
 mount = create_mount_from_config(config)  
 mount.initialize()
