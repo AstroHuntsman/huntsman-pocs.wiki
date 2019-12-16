@@ -130,7 +130,7 @@ To disable a camera (e.g. due to a hardware fault) you just need to stop its Cam
 The Pyro Camera Servers are run in `PiCams` byobu window, which should have one pane for each camera controller. To start a Camera Server select the corresponding pane, and if necessary SSH into the camera controller (`ssh <hostname>.local`, hostnames listed in the Huntsman Device Info document), and start/join a byobu session (`byobu`).  Then start the camera controller with:
 ```
 cd $HUNTSMAN_POCS
-scripts/pyro-camera-server.py
+scripts/pyro_camera_server.py
 ```
 To start all camera servers at once you can use shift-F9 to enter a command for all of the panes in the current byobu window.
 
