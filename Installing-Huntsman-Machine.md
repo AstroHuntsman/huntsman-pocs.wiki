@@ -120,6 +120,7 @@ cd $PAWS && pip install -r requirements.txt
 
 # Install requirements for HUNTSMAN
 cd $HUNTSMAN_POCS && pip install -r requirements.txt
+python setup.py develop
 ```
 > Note: You might get a failure with the install of `pygraphviz` while installing `POCS`. This can be ignored.
 
