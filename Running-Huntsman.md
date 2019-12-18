@@ -131,8 +131,9 @@ The Pyro Camera Servers are run in `PiCams` byobu window, which should have one 
 ```
 cd $HUNTSMAN_POCS
 scripts/pyro_camera_server.py
+[password]
 ```
-To start all camera servers at once you can use shift-F9 to enter a command for all of the panes in the current byobu window.
+*To start all camera servers at once you can use shift-F9 to enter a command for all of the panes in the current byobu window.*
 
 To stop a camera server select the corresponding pane and `Ctrl-c`.
 
@@ -143,7 +144,12 @@ The detailed logs for each distributed camera controller are displayed in the `P
 cd $PANLOG
 grc tail -F -n 1000 pyro_camera_server.py-all.log 
 ```
-Again it can be useful to use shift-F9 to start all the log viewing at once.
+
+Again it can be useful to use shift-F9 to start all the log viewing at once, though you'll have to add an escape character to the $:
+```
+cd \$PANLOG
+grc tail -F -n 1000 pyro_camera_server.py-all.log 
+```
 
 ## POCS logs
 
