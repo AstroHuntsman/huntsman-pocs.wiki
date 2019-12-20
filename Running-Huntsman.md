@@ -107,6 +107,21 @@ byobu is a modern frontend for tmux/screen that enables persistent terminal sess
 
 For working on config files, etc., it is recommended to create a new window (F2) to use as your personal working space, and rename it accordingly (F8). There are numerous guides to byobu on the internet, e.g. [this cheatsheet](https://gist.github.com/devhero/7b9a7281db0ac4ba683f).
 
+## Pyro Camera Configuration Server
+
+The Pyro Camera Configuration Server runs on the main control computer and is used by the distributed camera controllers (Raspberry Pi's) to obtain individual configuration information (e.g. lens ID, filter, etc). This configuration server needs to be running when the Pyro Camera Servers are setup.
+
+`panoptes-utils` must be cloned to `cd $POCS/..` before running and installed into the system (`cd panoptes-utils; python setup.py develop`).
+
+Then just open a byobu window and run the following to start the configuration server:
+
+```
+cd $POCS
+../panoptes-utils/bin/panoptes-config-server --config-file camera_info_local.yaml
+```
+
+`camera_info_local.yaml` is now available in the Google Drive shared space.
+
 ## Pyro Name Server
 
 The Pyro Name Server runs on the main control computers and is used by POCS to discover and connect to the distributed camera controllers (Raspberry Pi's). The name server needs to be running when the camera servers on the camera controllers are started or stopped.
