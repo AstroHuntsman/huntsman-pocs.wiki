@@ -117,7 +117,7 @@ Then just open a byobu window and run the following to start the configuration s
 
 ```
 cd $POCS
-../panoptes-utils/bin/panoptes-config-server --config-file camera_info_local.yaml
+../panoptes-utils/bin/panoptes-config-server --config-file $HUNTSMAN_POCS/conf_files/camera_info_local.yaml
 ```
 
 `camera_info_local.yaml` is now available in the Google Drive shared space.
