@@ -20,7 +20,7 @@ Open both the external and internal webcams in browser tabs. The IP addresses an
 
 ### Dome lights
 
-To view the inside of the dome when it is dark outside it will be necessary to turn on the dome interior lights. These can be controlled via the 'Colours for Hue' app on the main control computer. Connect via VNC and click the light globe icon in the taskbar. Remember to turn them off again before observing.
+The dome lights are currently controlled via LightPi (huntsman pi 8) which is running deConz using the ConBeeII USB zigbee gateway. A simple web GUI called Phoscon is used to manually interface with the lights from the controlled computer. The gateway name, address and password can be found in 'Huntsman zigbee light notes' in huntsman important documents. Instructions for a manual reset of the lights which can be done on site can also be found here. 
 
 ## Weather
 
