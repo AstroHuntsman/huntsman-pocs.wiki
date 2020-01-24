@@ -280,11 +280,16 @@ pocs.run()
 
 ## Checkout alternative branch
 
+First give access to your fork:
 ```
 cd $POCS/../huntsman-pocs
 git remote add lspitler https://github.com/lspitler/huntsman-pocs.git
 git fetch lspitler
-git checkout flat_field_debug
+```
+
+Then check out your branch and make sure its installed via setup.py:
+```
+git checkout remotes/lspitler/flat_field_debug
 python setup.py develop
 ```
 
