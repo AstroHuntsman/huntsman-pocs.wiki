@@ -174,6 +174,16 @@ cd $PANLOG
 grc tail -F -n 1000 ipython-all.log
 ```
 
+## NGAS server
+
+The NGAS server is responsible for archiving data with AAO. This should be running on the control computer before POCS is run.
+
+```
+cd $PANDIR/dcngas 
+sudo docker-compose -f docker-compose.huntsman.yml up
+./scripts/setup_huntsman_aao_subscription.sh
+```
+
 ## Run POCS
 
 ### Method 1: IPython
