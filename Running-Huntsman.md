@@ -181,7 +181,6 @@ The NGAS server is responsible for archiving data with AAO. This should be runni
 ```
 cd $PANDIR/dcngas 
 sudo docker-compose -f docker-compose.huntsman.yml up
-./scripts/setup_huntsman_aao_subscription.sh
 ```
 
 ## Run POCS
