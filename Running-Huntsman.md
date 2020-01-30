@@ -107,20 +107,19 @@ byobu is a modern frontend for tmux/screen that enables persistent terminal sess
 
 For working on config files, etc., it is recommended to create a new window (F2) to use as your personal working space, and rename it accordingly (F8). There are numerous guides to byobu on the internet, e.g. [this cheatsheet](https://gist.github.com/devhero/7b9a7281db0ac4ba683f).
 
-## Pyro Camera Configuration Server
+## Pyro Configuration Server (config server)
 
-The Pyro Camera Configuration Server runs on the main control computer and is used by the distributed camera controllers (Raspberry Pi's) to obtain individual configuration information (e.g. lens ID, filter, etc). This configuration server needs to be running when the Pyro Camera Servers are setup.
+The config server should run on the main control computer and is used by the distributed devices (e.g. Raspberry Pi's) to obtain individual configuration information (e.g. device type, lens ID, filter, etc). The config server must be running before the devices will operate correctly.
 
-`panoptes-utils` must be cloned to `cd $POCS/..` before running and installed into the system (`cd panoptes-utils; python setup.py develop`).
-
-Then just open a byobu window and run the following to start the configuration server:
+To run the server:
 
 ```
-cd $POCS
-../panoptes-utils/bin/panoptes-config-server --config-file $HUNTSMAN_POCS/conf_files/camera_info_local.yaml
+python $HUNTSMAN-POCS/scripts/start_config_server.py
 ```
 
-`camera_info_local.yaml` is now available in the Google Drive shared space.
+The configuration file required by the config server is called `device_info_local.yaml` and should be located in $HUNTSMAN-POCS/conf_files. In future, the config server should be able to generate the contents of `device_info_local.yaml` via the everything management system.
+
+A template for `device_info_local.yaml` is available in the Google Drive shared space.
 
 ## Pyro Name Server
 
@@ -141,6 +140,13 @@ The Pyro Camera Servers run on each of the distributed camera controller (Raspbe
 When a Camera Server starts it registers with the Name Server, and when the Camera Server is stopped it deregisters from the Name Server. During startup POCS queries the Name Server for a list of registered cameras and will only use those.
 
 To disable a camera (e.g. due to a hardware fault) you just need to stop its Camera Server before starting POCS.
+Running the Pyro Camera Server can now be accomplished by a single command:
+
+```
+$HUNTSMAN-POCS/scripts/run_device_container.sh
+```
+
+This downloads the latest Docker image, queries the config server for the type of the device (i.e. a camera) and starts the camera server. If you do not want to run the Docker version (which is automatically kept updated with the develop branch), follow the steps below:
 
 The Pyro Camera Servers are run in `PiCams` byobu window, which should have one pane for each camera controller. To start a Camera Server select the corresponding pane, and if necessary SSH into the camera controller (`ssh <hostname>.local`, hostnames listed in the Huntsman Device Info document), and start/join a byobu session (`byobu`).  Then start the camera controller with:
 ```
