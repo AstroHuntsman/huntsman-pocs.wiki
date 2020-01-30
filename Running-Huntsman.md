@@ -107,6 +107,19 @@ byobu is a modern frontend for tmux/screen that enables persistent terminal sess
 
 For working on config files, etc., it is recommended to create a new window (F2) to use as your personal working space, and rename it accordingly (F8). There are numerous guides to byobu on the internet, e.g. [this cheatsheet](https://gist.github.com/devhero/7b9a7281db0ac4ba683f).
 
+## Pyro Name Server
+
+The Pyro Name Server runs on the main control computers and is used by POCS to discover and connect to the distributed devices (e.g. Raspberry Pi's) and the config server. The name server needs to be running when the camera servers on the camera controllers are started or stopped.
+
+The Pyro Name Server is normally run in a small pane in the top left of the POCS window. If it is not already running select the correct pane, then start it with
+
+```
+cd $HUNTSMAN_POCS
+scripts/pyro_name_server.py
+```
+
+It should not normally be necessary to restart the Name Server but if you do select its pane and `Ctrl-c` to stop it, then run `scripts/pyro_name_server.py` to start it again.
+
 ## Pyro Configuration Server (config server)
 
 The config server should run on the main control computer and is used by the distributed devices (e.g. Raspberry Pi's) to obtain individual configuration information (e.g. device type, lens ID, filter, etc). The config server must be running before the devices will operate correctly.
@@ -120,18 +133,6 @@ python $HUNTSMAN-POCS/scripts/start_config_server.py
 The configuration file required by the config server is called `device_info_local.yaml` and should be located in $HUNTSMAN-POCS/conf_files. In future, the config server should be able to generate the contents of `device_info_local.yaml` via the everything management system.
 
 A template for `device_info_local.yaml` is available in the Google Drive shared space.
-
-## Pyro Name Server
-
-The Pyro Name Server runs on the main control computers and is used by POCS to discover and connect to the distributed camera controllers (Raspberry Pi's). The name server needs to be running when the camera servers on the camera controllers are started or stopped.
-
-The Pyro Name Server is normally run in a small pane in the top left of the POCS window. If it is not already running select the correct pane, then start it with
-```
-cd $HUNTSMAN_POCS
-scripts/pyro_name_server.py
-```
-
-It should not normally be necessary to restart the Name Server but if you do select its pane and `Ctrl-c` to stop it, then run `scripts/pyro_name_server.py` to start it again.
 
 ## Pyro Camera Servers
 
