@@ -146,7 +146,9 @@ Running the Pyro Camera Server can now be accomplished by a single command:
 $HUNTSMAN-POCS/scripts/run_device_container.sh
 ```
 
-This downloads the latest Docker image, queries the config server for the type of the device (i.e. a camera) and starts the camera server. If you do not want to run the Docker version (which is automatically kept updated with the develop branch), follow the steps below...
+This downloads the latest Docker image, queries the config server for the type of the device (i.e. a camera) and starts the camera server. Note that passwordless SSH access between the device and control computer should be set up to start the container without password prompts.
+
+If you do not want to run the Docker version (which is automatically kept updated with the develop branch), follow the steps below...
 
 The Pyro Camera Servers are run in `PiCams` byobu window, which should have one pane for each camera controller. To start a Camera Server select the corresponding pane, and if necessary SSH into the camera controller (`ssh <hostname>.local`, hostnames listed in the Huntsman Device Info document), and start/join a byobu session (`byobu`).  Then start the camera controller with:
 ```
