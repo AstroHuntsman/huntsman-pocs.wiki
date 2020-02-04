@@ -1,6 +1,12 @@
-## Set up auto ssh
+# Set up auto ssh
 
 Just follow instructions at [this link](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md).
+
+# Setting up a docker-less version
+
+See [this link](https://github.com/panoptes/POCS/wiki/RaspPi:-POCS-and-the-Pi).
+
+# Setting up a docker version
 
 ## Set up docker
 
