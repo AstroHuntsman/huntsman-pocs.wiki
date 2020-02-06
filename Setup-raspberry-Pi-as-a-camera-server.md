@@ -5,7 +5,8 @@
 * add users for huntsman with admin privileges: `sudo adduser huntsman sudo`
 * change hostname: `sudo nano /etc/hostname`
 * To auto ssh into the Pi itself from e.g. the control computer, follow instructions at [this link](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md).
-* Use `ssh-copy-id` to enable autologin to control computer. 
+* logout/login as huntsman, then delete default pi user as its has a known password: `sudo deluser pi`
+* Use `ssh-copy-id` to enable autologin to control computer so sshfs works.
 * Turn off LEDs for dome using the steps outlined at [this link](https://github.com/AstroHuntsman/huntsman-dome/issues/15).
 
 # Setting up a docker-less version
