@@ -2,7 +2,10 @@
 
 * via MicroSD card reader, install rasberian image as described at [this link](https://www.raspberrypi.org/documentation/installation/installing-images/).
 * Enable ssh access, put MicroSD card into reader (Sarah has one) and add a file named `ssh.txt`
-* To auto ssh into one, follow instructions at [this link](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md).
+* add users for huntsman with admin privileges: `sudo adduser huntsman sudo`
+* change hostname: `sudo nano /etc/hostname`
+* To auto ssh into the Pi itself from e.g. the control computer, follow instructions at [this link](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md).
+* Use `ssh-copy-id` to enable autologin to control computer. 
 * Turn off LEDs for dome using the steps outlined at [this link](https://github.com/AstroHuntsman/huntsman-dome/issues/15).
 
 # Setting up a docker-less version
