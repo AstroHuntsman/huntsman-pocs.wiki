@@ -1,6 +1,8 @@
-# Set up auto ssh
+# Set up access to Pi
 
-Just follow instructions at [this link](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md).
+* To auto ssh into one, follow instructions at [this link](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md).
+* Enable ssh
+* Turn off LEDs for dome: https://github.com/AstroHuntsman/huntsman-dome/issues/15
 
 # Setting up a docker-less version
 
