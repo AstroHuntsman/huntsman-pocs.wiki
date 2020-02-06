@@ -1,5 +1,6 @@
 # Set up access to Pi
 
+* via MicroSD card reader, install rasberian image as described at [this link](https://www.raspberrypi.org/documentation/installation/installing-images/).
 * Enable ssh access, put MicroSD card into reader (Sarah has one) and add a file named `ssh.txt`
 * To auto ssh into one, follow instructions at [this link](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md).
 * Turn off LEDs for dome using the steps outlined at [this link](https://github.com/AstroHuntsman/huntsman-dome/issues/15).
