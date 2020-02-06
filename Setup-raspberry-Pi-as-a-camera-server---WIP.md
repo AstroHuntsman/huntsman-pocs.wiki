@@ -17,5 +17,5 @@ Ssh into the Pi.
 ```bash
 sudo apt-get install apt-transport-https ca-certificates software-properties-common -y
 curl -fsSL get.docker.com -o get-docker.sh && sh get-docker.sh
-sudo usermod -aG huntsman pi
+sudo usermod -aG docker huntsman
 ```
