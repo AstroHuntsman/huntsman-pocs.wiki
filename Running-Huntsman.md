@@ -191,6 +191,17 @@ cd $PANDIR/dcngas
 sudo docker-compose -f docker-compose.huntsman.yml up
 ```
 
+## PEAS
+
+The purpose of PEAS is to periodically update the database used by POCS with new weather information. It is important to ensure the PEAS loop is up and running before starting POCS. This can be accomplished via PEAS shell: 
+
+`$cd $POCS`
+`$bin/peas_shell`
+`# Inside PEAS shell do:`
+`PEAS > load_weather`
+`# After it loads`
+`PEAS > start`
+
 ## Run POCS
 
 ### Method 1: IPython
