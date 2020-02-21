@@ -1,6 +1,6 @@
 # Set up access to Pi
 
-* via MicroSD card reader, install rasberian image as described at [this link](https://www.raspberrypi.org/documentation/installation/installing-images/).
+* via MicroSD card reader, install rasberian image as described at [this link] (https://www.raspberrypi.org/documentation/installation/installing-images/). Use the lite version, as we don't really need desktop functionality and this frees up a lot of space.
 * Enable ssh access, put MicroSD card into reader (Sarah has one) and add a file named `ssh` with no extension to the top directory (boot)
 * add users for huntsman with admin privileges: `sudo adduser huntsman sudo`
 * change hostname: `sudo nano /etc/hostname`
