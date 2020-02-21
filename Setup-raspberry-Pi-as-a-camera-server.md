@@ -1,7 +1,7 @@
 # Set up access to Pi
 
 * via MicroSD card reader, install rasberian image as described at [this link](https://www.raspberrypi.org/documentation/installation/installing-images/).
-* Enable ssh access, put MicroSD card into reader (Sarah has one) and add a file named `ssh.txt`
+* Enable ssh access, put MicroSD card into reader (Sarah has one) and add a file named `ssh` with no extension to the top directory (boot)
 * add users for huntsman with admin privileges: `sudo adduser huntsman sudo`
 * change hostname: `sudo nano /etc/hostname`
 * To auto ssh into the Pi itself from e.g. the control computer, follow instructions at [this link](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md).
