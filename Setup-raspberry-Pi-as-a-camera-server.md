@@ -1,6 +1,6 @@
 # Set up access to Pi
 
-* via MicroSD card reader, install rasberian image as described at [this link] (https://www.raspberrypi.org/documentation/installation/installing-images/). Use the lite version, as we don't really need desktop functionality and this frees up a lot of space.
+* via MicroSD card reader, install rasberian image as described at [this link](https://www.raspberrypi.org/documentation/installation/installing-images/). Use the lite version, as we don't really need desktop functionality and this frees up a lot of space.
 * Enable ssh access, put MicroSD card into reader (Sarah has one) and add a file named `ssh` with no extension to the top directory (boot)
 * If accessing the pi locally, you can just use `ssh pi@raspberrypi.local` for the first login. Use default username and password: pi, raspberry
 * add users for huntsman with admin privileges: `sudo adduser huntsman` if it asks for room number etc, just press enter until it asks if your information is correct.
