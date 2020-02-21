@@ -6,6 +6,7 @@
 * add users for huntsman with admin privileges: `sudo adduser huntsman` if it asks for room number etc, just press enter until it asks if your information is correct.
 * change hostname: `sudo nano /etc/hostname`
 * also change hostname in here: `sudo nano /etc/hosts`
+* give huntsman sudo privileges `sudo usermod -a -G sudo huntsman` 
 * To auto ssh into the Pi itself from e.g. the control computer, follow instructions at [this link](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md).
 * logout/login as huntsman. This will look something like `huntsman@pi-name.local` then delete default pi user as its has a known password: `sudo deluser pi`
 * Use `ssh-copy-id` to enable autologin to control computer so sshfs works.
