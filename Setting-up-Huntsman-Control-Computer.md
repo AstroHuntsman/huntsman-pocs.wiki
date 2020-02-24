@@ -134,16 +134,16 @@ cd dcngas && make
 sudo docker-compose -f docker-compose.huntsman.yml build --build-arg SSH_PRIVATE_KEY="$(cat deploy)" ngas_cache
 
 #Setup the certificate
-cd cache-server && mkdir workdir
+cd cache-server && mkdir workdir && cd workdir
 <copy the .key and .crt files found on Google drive>
 
 #Start the server
-cd .. && sudo docker-compose -f docker-compose.huntsman.yml up
+cd ../.. && sudo docker-compose -f docker-compose.huntsman.yml up
 
 #After the server is running (only do this once)...
 ./scripts/setup_huntsman_aao_subscription.sh 
 ```
-You may need to modify $SUB_ID in `/scripts/setup_huntsman_aao_subscription.sh` if you are setting NGAS up on a new machine and have not already unsubscribed the previous NGAS instance.
+If this returns `Status="SUCCESS"` then you're good to go. If instead you see `Status="FAILURE"`, You may need to modify `SUB_ID` in `/scripts/setup_huntsman_aao_subscription.sh` (this applies if you are setting NGAS up on a new machine and have not already unsubscribed the previous NGAS instance.) 
 
 ## Misc
 **Data download**  
