@@ -131,6 +131,11 @@ python setup.py develop
 cd $PANDIR
 git clone https://dev.aao.org.au/datacentral/cluster/dcngas
 cd dcngas && make
+```
+
+You now need to add the SSH key to AAO's gitlab. Go to the [webpage](https://dev.aao.org.au/datacentral/cluster/ngas/-/settings/repository) and enter the full output of `$cat deploy.pub` as the key, also providing a suitable name.
+
+```
 sudo docker-compose -f docker-compose.huntsman.yml build --build-arg SSH_PRIVATE_KEY="$(cat deploy)" ngas_cache
 
 #Setup the certificate
