@@ -124,6 +124,27 @@ python setup.py develop
 ```
 > Note: You might get a failure with the install of `pygraphviz` while installing `POCS`. This can be ignored.
 
+## NGAS server
+
+```
+#Install the cache server
+cd $PANDIR
+git clone https://dev.aao.org.au/datacentral/cluster/dcngas
+cd dcngas && make
+sudo docker-compose -f docker-compose.huntsman.yml build --build-arg SSH_PRIVATE_KEY="$(cat deploy)" ngas_cache
+
+#Setup the certificate
+cd cache-server && mkdir workdir
+<copy the .key and .crt files found on Google drive>
+
+#Start the server
+cd .. && sudo docker-compose -f docker-compose.huntsman.yml up
+
+#After the server is running (only do this once)...
+./scripts/setup_huntsman_aao_subscription.sh 
+```
+You may need to modify $SUB_ID in `/scripts/setup_huntsman_aao_subscription.sh` if you are setting NGAS up on a new machine and have not already unsubscribed the previous NGAS instance.
+
 ## Misc
 **Data download**  
 We need to download the astrometry.net index files as well as a coordinate database.
