@@ -149,7 +149,7 @@ cd ../.. && sudo docker-compose -f docker-compose.huntsman.yml up
 #After the server is running (only do this once)...
 ./scripts/setup_huntsman_aao_subscription.sh 
 ```
-If this returns `Status="SUCCESS"` then you're good to go. If instead you see `Status="FAILURE"`, You may need to modify `SUB_ID` in `/scripts/setup_huntsman_aao_subscription.sh` (this applies if you are setting NGAS up on a new machine and have not already unsubscribed the previous NGAS instance.) 
+If this returns `Status="SUCCESS"` then you're good to go. If instead you see `Status="FAILURE"` with `UNIQUE constraint failed`, you may need to modify `SUB_ID` in `/scripts/setup_huntsman_aao_subscription.sh` (this applies if you are setting NGAS up on a new machine and have not already unsubscribed the previous NGAS instance). 
 
 ## Misc
 **Data download**  
