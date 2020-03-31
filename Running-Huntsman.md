@@ -4,6 +4,17 @@
 
 A lot of important technical information about Huntsman and its systems are kept in a Google Drive folder, 'huntsman important documents'. Before observing you should ensure you have access to this folder. Of particular use is the 'Hardware Device Info' document, which contains the IP addresses and account credentials for the Huntsman systems you will need to connect to.
 
+Google drive is also used to store the config files used to run huntsman. Symlinks created in the `huntsman-pocs/conf_files/` directory point to the latest config files in the huntsman google drive. If the google drive is not mounted the symlinks will be broken so it is important to check that google drive is mounted before proceeding.
+
+If the huntsman google drive is not mounted to the control computer file system it can be set up using the following command,
+```
+google-drive-ocamlfuse ~/Desktop/googledrive/
+```
+If required you can also recreate/refresh the symlinks using the following,
+```
+ln -s ~/Desktop/googledrive/huntsman\ important\ documents/subsystems/inventory/huntsman_local_dd_mm_yyyy.yaml /var/huntsman/huntsman-pocs/conf_files/huntsman_local.yaml
+ln -s ~/Desktop/googledrive/huntsman\ important\ documents/subsystems/inventory/device_info_local_dd_mm_yyyy.yaml /var/huntsman/huntsman-pocs/conf_files/device_info_local.yaml
+```
 ## VPN access
 
 In order to access any Huntsman systems you will need to be connected to the Huntsman VPN. It is an L2TP/IPsec VPN and the credentials needed to connect can be found in the 'Hardware Device Info' document. Mac OS X has native support for this VPN type, for Ubuntu Linux you may need to install `network-manager-l2tp` and `network-manager-l2tp-gnome` before configuring the VPN in Network Manager.
@@ -78,9 +89,15 @@ Click the Telescope button to open the telescope mount tab. If the mount status 
 
 ## Dome Shutter
 
-The Huntsman dome shutter is controlled by a microcontroller attached to the dome called Musca (a 'fly on the wall'). In normal operation this should be controlled by POCS (not yet, at the time of writing), but there is also a Tcl/Tk GUI app which can be used to manually open or close the shutter or check on the status of the dome battery and its solar charger.
+The Huntsman dome shutter is controlled by a microcontroller attached to the dome called Musca (a 'fly on the wall'). In normal operation this should be controlled by POCS (not yet, at the time of writing), but there is also a Tcl/Tk GUI app which can be used to manually open or close the shutter or check on the status of the dome battery and its solar charger. Alternatively the dome shutter can also be controlled from an iPython console.
 
-To use this connect to the main control computer via VNC and, if the GUI is not already running, open a terminal window and enter: 
+Initially you will have to check that the control computer is paired to the Musca/TinyOS bluetooth device that controls the shutter. The default bluetooth device manager on ubuntu tends to be a bit temperamental, so it is advisable to use the alternative "blueman" bluetooth manager. This can be launched from terminal as follows,
+```
+sudo blueman-manager
+```
+Once launched you will then need to check that the control computer is paired to the Musca/TinyOS. Sometimes you will be prompted to set a new pin for the device. If this occurs simply input the current Musca pin (1234) and it should pair. Once a bluetooth connection is established to the Musca serial port, it will show up as `/dev/rfcomm0`.
+
+To use the Musca GUI, connect to the main control computer via VNC and, if the GUI is not already running, open a terminal window and enter: 
 ```
 cd /var/huntsman
 wish Musca_huntsman.tcl &
@@ -93,6 +110,17 @@ Using the buttons on the Musca GUI it is possible to manually open or close the 
 
 **Note that Musca contains a watchdog timer that will automatically close the dome shutter after 10 minutes if no 'Keep_dome_open' message is received. It is not possible to send these messages with the current version of the GUI.**
 
+The alternative is to control the dome shutter within an iPython console. The commands for creating the dome object for controlling the shutter are outlined below,
+```
+from huntsman.dome.musca import HuntsmanDome
+from huntsman.utils import load_config
+config = load_config()
+dome = HuntsmanDome(config=config)
+# get info about battery voltage and shutter status
+dome.status()
+dome.open()
+dome.close()
+```
 # Starting huntsman-pocs
 
 ## SSH into the main control computer
@@ -378,3 +406,9 @@ download_file(IERS_A_URL_MIRROR, cache=True)
 ```
 You may find additional information [here](https://github.com/astropy/astropy/issues/9499).
 
+## Reboot into BIOS
+If, for whatever reason, you need to boot into BIOS on the control computer you can use the following command,
+```
+sudo systemctl reboot --firmware-setup
+```
+The normal method of pressing a specific key during start up does not appear to work for the control computer.
