@@ -8,6 +8,5 @@ docker-compose run testenv
 This will automatically pull the latest docker image, run the tests and display the logs. Alternatively, you can specify which tests to run, e.g.:
 
 ```
-docker-compose run testenv "pytest -v $HUNTSMAN_POCS/huntsman/tests/test_states.py"
+docker-compose run testenv "pytest -v /var/huntsman/huntsman-pocs/huntsman/tests/test_states.py"
 ```
-
