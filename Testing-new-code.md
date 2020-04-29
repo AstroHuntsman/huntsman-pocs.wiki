@@ -1,4 +1,4 @@
-It is possible to use the `huntsmanarray/testenv` docker image to easily test your local version of Huntsman-POCS. To do this, first you must ensure that the $HUNTSMAN_POCS environment variable is pointing to the root directory of huntsman-pocs. Then,
+It is possible to use the `huntsmanarray/testenv` docker image to easily test your local version of Huntsman-POCS. To do this, first you must ensure that the `$HUNTSMAN_POCS` environment variable is pointing to the root directory of huntsman-pocs. Then,
 
 ```
 cd $HUNTSMAN_POCS/docker/testenv
