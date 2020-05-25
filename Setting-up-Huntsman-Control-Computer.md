@@ -155,8 +155,10 @@ If this returns `Status="SUCCESS"` then you're good to go. If instead you see `S
 
 Huntsman uses [agg-weather](https://github.com/panoptes/aag-weather/tree/master) to read weather data and share it with a `POCS` instance. We can use its `docker` image:
 
+```
 # Get the latest docker image
 docker pull gcr.io/panoptes-exp/aag-weather
+```
 
 The following should appear in `huntsman_local.yaml`:
 ```
