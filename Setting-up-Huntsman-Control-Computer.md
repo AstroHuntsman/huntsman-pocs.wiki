@@ -127,7 +127,7 @@ python setup.py develop
 ## NGAS server
 
 ```
-#Install the cache server
+# Install the cache server
 cd $PANDIR
 git clone https://dev.aao.org.au/datacentral/cluster/dcngas
 cd dcngas && make
@@ -136,20 +136,38 @@ cd dcngas && make
 You now need to add the SSH key to AAO's gitlab. Go to the [webpage](https://dev.aao.org.au/datacentral/cluster/ngas/-/settings/repository) and enter the full output of `$cat deploy.pub` as the key, also providing a suitable name. Then you can continue with the setup:
 
 ```
-#Build the docker service
+# Build the docker service
 sudo docker-compose -f docker-compose.huntsman.yml build --build-arg SSH_PRIVATE_KEY="$(cat deploy)" ngas_cache
 
-#Setup the certificate
+# Setup the certificate
 cd cache-server && mkdir workdir && cd workdir
 <copy the .key and .crt files found on Google drive>
 
-#Start the server
+# Start the server
 cd ../.. && sudo docker-compose -f docker-compose.huntsman.yml up
 
-#After the server is running (only do this once)...
+# After the server is running (only do this once)...
 ./scripts/setup_huntsman_aao_subscription.sh 
 ```
 If this returns `Status="SUCCESS"` then you're good to go. If instead you see `Status="FAILURE"` with `UNIQUE constraint failed`, you may need to modify `SUB_ID` in `/scripts/setup_huntsman_aao_subscription.sh` (this applies if you are setting NGAS up on a new machine and have not already unsubscribed the previous NGAS instance). 
+
+## Weather
+
+Huntsman uses [agg-weather](https://github.com/panoptes/aag-weather/tree/master) to read weather data and share it with a `POCS` instance. We can use its `docker` image:
+
+# Get the latest docker image
+docker pull gcr.io/panoptes-exp/aag-weather
+
+The following should appear in `huntsman_local.yaml`:
+```
+environment:
+  ...
+  ...
+  weather:
+    ...
+    ...
+    url: http://localhost:5000/latest.json
+```
 
 ## Misc
 **Data download**  
@@ -158,7 +176,6 @@ We need to download the astrometry.net index files as well as a coordinate datab
 ```
 cd $POCS && python pocs/utils/data.py
 ```
-
 **crontab**  
 The coordinate database downloaded above needs to be downloaded regularly to ensure accurate
 coordinates. In order to do this we add an entry to the crontab:
