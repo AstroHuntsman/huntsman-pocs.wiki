@@ -162,31 +162,22 @@ The configuration file required by the config server is called `device_info_loca
 
 A template for `device_info_local.yaml` is available in the Google Drive shared space.
 
-## Pyro Camera Servers
+## Camera Servers
 
-The Pyro Camera Servers run on each of the distributed camera controller (Raspberry Pi's) and enable POCS to issue commands to the remote cameras. The Camera Servers for the cameras that you wish to use need to be running before starting POCS.
+The camera servers run on the Raspberry Pis. The camera server(s) should be running before creating a POCS instance. Cameras without a running camera server will not be accessible from the control computer. The camera servers require the config server to be running.
 
-When a Camera Server starts it registers with the Name Server, and when the Camera Server is stopped it deregisters from the Name Server. During startup POCS queries the Name Server for a list of registered cameras and will only use those. To disable a camera (e.g. due to a hardware fault) you just need to stop its Camera Server before starting POCS.
-
-Running the Pyro Camera Server can now be accomplished by a single command:
+To start the camera server:
 
 ```
-$HUNTSMAN-POCS/scripts/run_device_container.sh
+cd $HUNTSMAN_POCS/docker/camera
+docker-compose run camera
 ```
 
-This downloads the latest Docker image, queries the config server for the type of the device (i.e. a camera) and starts the camera server. Note that passwordless SSH access between the device and control computer should be set up to start the container without password prompts.
+To stop a camera server use `Ctrl-c`.
 
-If you do not want to run the Docker version (which is automatically kept updated with the develop branch), follow the steps below...
+The Pyro Camera Servers are run in `PiCams` byobu window, which should have one pane for each camera controller. To start a Camera Server select the corresponding pane, and if necessary SSH into the camera controller (`ssh <hostname>.local`, hostnames listed in the Huntsman Device Info document), and start/join a byobu session (`byobu`).  
 
-The Pyro Camera Servers are run in `PiCams` byobu window, which should have one pane for each camera controller. To start a Camera Server select the corresponding pane, and if necessary SSH into the camera controller (`ssh <hostname>.local`, hostnames listed in the Huntsman Device Info document), and start/join a byobu session (`byobu`).  Then start the camera controller with:
-```
-cd $HUNTSMAN_POCS
-scripts/pyro_camera_server.py
-[password]
-```
 *To start all camera servers at once you can use shift-F9 to enter a command for all of the panes in the current byobu window.*
-
-To stop a camera server select the corresponding pane and `Ctrl-c`.
 
 ## Pyro Camera Logs
 
