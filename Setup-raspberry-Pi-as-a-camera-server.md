@@ -22,7 +22,7 @@ See [this link](https://github.com/panoptes/POCS/wiki/RaspPi:-POCS-and-the-Pi).
 ### Install python/pip
 ```
 sudo apt-get update
-sudo apt-get install python-pip
+sudo apt-get install python3-pip
 ```
 
 ### Set-up environment variables
