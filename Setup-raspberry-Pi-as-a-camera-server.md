@@ -19,12 +19,28 @@ See [this link](https://github.com/panoptes/POCS/wiki/RaspPi:-POCS-and-the-Pi).
 
 # Setting up a docker version
 
-## Set up docker
+## Set-up environment variables
+```
+echo "\n#HUNTSMAN-POCS" >> ~/.bashrc
+echo "export PANDIR=/var/huntsman" >> ~/.bashrc
+echo 'export HUNTSMAN_POCS=$PANDIR/huntsman-pocs' >> ~/.bashrc
+source ~/.bashrc
+```
 
-Ssh into the Pi. 
+## Install minimal Huntsman-POCS
+```
+cd $PANDIR
+git clone https://github.com/AstroHuntsman/huntsman-pocs.git
+```
 
-```bash
+## Install and set-up docker
+```
 sudo apt-get install apt-transport-https ca-certificates software-properties-common -y
 curl -fsSL get.docker.com -o get-docker.sh && sh get-docker.sh
 sudo usermod -aG docker huntsman
+```
+
+## Install docker-compose
+```
+sudo pip3 install docker-compose
 ```
