@@ -21,7 +21,7 @@ See [this link](https://github.com/panoptes/POCS/wiki/RaspPi:-POCS-and-the-Pi).
 
 ### Set-up environment variables
 ```
-echo "\n#HUNTSMAN-POCS" >> ~/.bashrc
+echo -e "\n#HUNTSMAN-POCS" >> ~/.bashrc
 echo "export PANDIR=/var/huntsman" >> ~/.bashrc
 echo 'export HUNTSMAN_POCS=$PANDIR/huntsman-pocs' >> ~/.bashrc
 source ~/.bashrc
