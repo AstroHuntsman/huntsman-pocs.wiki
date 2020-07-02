@@ -19,6 +19,12 @@ See [this link](https://github.com/panoptes/POCS/wiki/RaspPi:-POCS-and-the-Pi).
 
 ## Setting up a docker version
 
+### Install python/pip
+```
+sudo apt-get update
+sudo apt-get install python-pip
+```
+
 ### Set-up environment variables
 ```
 echo -e "\n#HUNTSMAN-POCS" >> ~/.bashrc
