@@ -51,9 +51,5 @@ git clone https://github.com/AstroHuntsman/huntsman-pocs.git
 sudo apt-get install apt-transport-https ca-certificates software-properties-common -y
 curl -fsSL get.docker.com -o get-docker.sh && sh get-docker.sh
 sudo usermod -aG docker huntsman
-```
-
-### Install docker-compose
-```
 sudo pip3 install docker-compose
 ```
