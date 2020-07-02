@@ -1,4 +1,4 @@
-# Set up access to Pi
+## Set up access to Pi
 
 * via MicroSD card reader, install rasberian image as described at [this link](https://www.raspberrypi.org/documentation/installation/installing-images/). Use the lite version, as we don't really need desktop functionality and this frees up a lot of space.
 * Enable ssh access, put MicroSD card into reader (Sarah has one) and add a file named `ssh` with no extension to the top directory (boot)
@@ -13,13 +13,13 @@
 * Use `ssh-copy-id` to enable autologin to control computer so sshfs works.
 * Turn off LEDs for dome using the steps outlined at [this link](https://github.com/AstroHuntsman/huntsman-dome/issues/15).
 
-# Setting up a docker-less version
+## Setting up a docker-less version
 
 See [this link](https://github.com/panoptes/POCS/wiki/RaspPi:-POCS-and-the-Pi).
 
-# Setting up a docker version
+## Setting up a docker version
 
-## Set-up environment variables
+### Set-up environment variables
 ```
 echo "\n#HUNTSMAN-POCS" >> ~/.bashrc
 echo "export PANDIR=/var/huntsman" >> ~/.bashrc
@@ -27,20 +27,20 @@ echo 'export HUNTSMAN_POCS=$PANDIR/huntsman-pocs' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-## Install minimal Huntsman-POCS
+### Install minimal Huntsman-POCS
 ```
 cd $PANDIR
 git clone https://github.com/AstroHuntsman/huntsman-pocs.git
 ```
 
-## Install and set-up docker
+### Install and set-up docker
 ```
 sudo apt-get install apt-transport-https ca-certificates software-properties-common -y
 curl -fsSL get.docker.com -o get-docker.sh && sh get-docker.sh
 sudo usermod -aG docker huntsman
 ```
 
-## Install docker-compose
+### Install docker-compose
 ```
 sudo pip3 install docker-compose
 ```
