@@ -55,4 +55,6 @@ sudo pip3 install docker-compose
 ```
 
 ### Pull the camera docker image
+```
 docker pull huntsmanarray/camera:latest
+```
