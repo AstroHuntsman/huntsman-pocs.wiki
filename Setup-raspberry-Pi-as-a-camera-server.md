@@ -19,6 +19,9 @@ See [this link](https://github.com/panoptes/POCS/wiki/RaspPi:-POCS-and-the-Pi).
 
 ## Setting up a docker version
 
+## Add user to necessary groups
+sudo usermod -a -G dialout,plugdev,netdev,users,input,spi,i2c,gpio huntsman
+
 ### Install python/pip
 ```
 sudo apt-get update
