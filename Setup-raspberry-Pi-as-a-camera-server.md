@@ -24,10 +24,10 @@ See [this link](https://github.com/panoptes/POCS/wiki/RaspPi:-POCS-and-the-Pi).
 sudo usermod -a -G dialout,plugdev,netdev,users,input,spi,i2c,gpio huntsman
 ```
 
-### Install python/pip
+### Install packages
 ```
 sudo apt-get update
-sudo apt-get install python3-pip
+sudo apt-get -y install git python3-pip byobu vim grc
 ```
 
 ### Set-up environment variables
@@ -40,6 +40,8 @@ source ~/.bashrc
 
 ### Install minimal Huntsman-POCS
 ```
+sudo mkdir -p $PANDIR
+sudo chown -R huntsman $PANDIR
 cd $PANDIR
 git clone https://github.com/AstroHuntsman/huntsman-pocs.git
 ```
