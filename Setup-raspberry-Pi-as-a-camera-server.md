@@ -53,3 +53,6 @@ curl -fsSL get.docker.com -o get-docker.sh && sh get-docker.sh
 sudo usermod -aG docker huntsman
 sudo pip3 install docker-compose
 ```
+
+### Pull the camera docker image
+docker pull huntsmanarray/camera:latest
