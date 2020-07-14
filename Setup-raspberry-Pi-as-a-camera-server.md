@@ -72,6 +72,9 @@ sudo apt-get update
 sudo apt-get -y install git python3-pip byobu vim grc
 ```
 
+### Install drivers for ZWO cameras and filterwheels
+Download and install SDKs [here](https://astronomy-imaging-camera.com/software-drivers).
+
 ### Set-up environment variables
 ```
 echo -e "\n#HUNTSMAN-POCS" >> ~/.bashrc
