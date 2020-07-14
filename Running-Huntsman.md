@@ -155,7 +155,7 @@ The config server should run on the main control computer and is used by the dis
 To run the server:
 
 ```
-python $HUNTSMAN-POCS/scripts/start_config_server.py
+python $HUNTSMAN_POCS/scripts/start_config_server.py
 ```
 
 The configuration file required by the config server is called `device_info_local.yaml` and should be located in $HUNTSMAN-POCS/conf_files. In future, the config server should be able to generate the contents of `device_info_local.yaml` via the everything management system.
