@@ -99,38 +99,31 @@ Click the Telescope button to open the telescope mount tab. If the mount status 
 
 ## Dome Shutter
 
-The Huntsman dome shutter is controlled by a microcontroller attached to the dome called Musca (a 'fly on the wall'). In normal operation this should be controlled by POCS (not yet, at the time of writing), but there is also a Tcl/Tk GUI app which can be used to manually open or close the shutter or check on the status of the dome battery and its solar charger. Alternatively the dome shutter can also be controlled from an iPython console.
+The Huntsman dome shutter is controlled by a microcontroller attached to the dome called Musca (a 'fly on the wall'). In normal operation this should be controlled by POCS (not yet, at the time of writing), but there is also a Tcl/Tk GUI app which can be used to manually open or close the shutter or check on the status of the dome battery and its solar charger. 
 
-Initially you will have to check that the control computer is paired to the Musca/TinyOS bluetooth device that controls the shutter. The default bluetooth device manager on ubuntu tends to be a bit temperamental, so it is advisable to use the alternative "blueman" bluetooth manager. This can be launched from terminal as follows,
+Pair control computer to the Musca/TinyOS bluetooth device:
 ```
-sudo blueman-manager
+sudo rfcomm connect rfcomm0 20:13:11:05:17:32
 ```
-Once launched you will then need to check that the control computer is paired to the Musca/TinyOS. Sometimes you will be prompted to set a new pin for the device. If this occurs simply input the current Musca pin (1234) and it should pair. Once a bluetooth connection is established to the Musca serial port, it will show up as `/dev/rfcomm0`.
-
-To use the Musca GUI, connect to the main control computer via VNC and, if the GUI is not already running, open a terminal window and enter: 
-```
-cd /var/huntsman
-wish Musca_huntsman.tcl &
-```
-This will bring up the Musca GUI, which should show a status of 'Connected'.
-
-![Musca GUI](images/Musca-GUI.png)
-
-Using the buttons on the Musca GUI it is possible to manually open or close the dome shutter.
-
-**Note that Musca contains a watchdog timer that will automatically close the dome shutter after 10 minutes if no 'Keep_dome_open' message is received. It is not possible to send these messages with the current version of the GUI.**
-
-The alternative is to control the dome shutter within an iPython console. The commands for creating the dome object for controlling the shutter are outlined below,
+Use `huntsman-pocs` to control the shutter:
 ```
 from huntsman.dome.musca import HuntsmanDome
 from huntsman.utils import load_config
 config = load_config()
 dome = HuntsmanDome(config=config)
-# get info about battery voltage and shutter status
-dome.status()
+dome.status()  # get info about battery voltage and shutter status
 dome.open()
 dome.close()
 ```
+
+
+Alternatively, use the Musca GUI by connecting to the control computer via VNC. To start the GUI:
+```
+cd /var/huntsman
+wish Musca_huntsman.tcl &
+```
+**Note that Musca contains a watchdog timer that will automatically close the dome shutter after 10 minutes if no 'Keep_dome_open' message is received. It is not possible to send these messages with the current version of the GUI.**
+
 # Starting huntsman-pocs
 
 ## SSH into the main control computer
