@@ -35,7 +35,17 @@ The dome lights are currently controlled via LightPi (huntsman pi 8) which is ru
 
 ## Weather
 
-Huntsman has its own weather station (AAG CloudWatcher with anemometer) to enable it to make its own decisions about whether conditions are suitable for observing or not. Nonetheless it is a good idea to check other weather resources, e.g.
+Huntsman has its own weather station (AAG CloudWatcher with anemometer) to enable it to make its own decisions about whether conditions are suitable for observing or not. We use the `panoptes/aag-weather` ([link](https://github.com/panoptes/aag-weather)) to take readings from sensor. To start the weather logging, do the following:
+```
+cd $PANDIR/my-aag-weather
+docker-compose up
+```
+To check the latest weather reading:
+```
+http :5000/latest.json
+```
+
+It is also a good idea to check other weather resources, e.g.
 
 * [AAT Weather Data](http://aat-ops.anu.edu.au/AATdatabase/met.html)
 * [2.3m/SkyMapper weather data](https://www.mso.anu.edu.au/metdata/)
