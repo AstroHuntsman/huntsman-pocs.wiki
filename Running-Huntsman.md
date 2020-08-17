@@ -238,7 +238,6 @@ PEAS > start
 
 If it's not already running start IPython in the lower left panel of the `POCS` byobu window with `ipython`.
 
-#### Import the necessary libraries:
 ```
 from pocs.mount import create_mount_from_config
 from pocs.scheduler import create_scheduler_from_config 
@@ -246,46 +245,28 @@ from huntsman.camera import create_cameras_from_config
 from huntsman.observatory import HuntsmanObservatory
 from pocs.core import POCS
 from huntsman.utils import load_config
-```
 
-#### Load Huntsman configuration
-```
+# Load Huntsman configuration
 config = load_config()
-```
-This will load the Huntsman configuration from `$HUNTSMAN_POCS/conf_files/huntsman.yaml` and `$HUNTSMAN_POCS/conf_files/huntsman_local.yaml`. `huntsman.yaml` contains the Huntsman defaults (and should not be edited) while any sections present in `huntsman_local.yaml` will override the corresponding sections in `huntsman.yaml`.
 
-#### Create cameras
-```
+# Create cameras (may take a few minutes)
 cameras = create_cameras_from_config()
-```
-This creates a dictionary of `Camera` instances for all locally connected and/or distributed cameras. The step will initialise the hardware of each camera in turn, which can take a long time (several minutes). You can follow the progress in the POCS log and Pyro Camera Server logs.
 
-#### Create mount
-```
+# Create mount
 mount = create_mount_from_config(config)
 mount.initialize()
-```
-The creates the connection to TheSkyX that is used to control the telescope mount, and initialises it.
 
-#### Create the scheduler
-```
+# Create the scheduler
 scheduler = create_scheduler_from_config(config)
-```
 
-#### Create the observatory
-```
+# Create the observatory
 observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler, with_autoguider=True, take_flats=True)
-```
 
-#### Create POCS
-```
-pocs = POCS(observatory, simulator=['power',])
+# Create a POCS instance
+pocs = POCS(observatory, simulator=['power',])  # We do not control power using POCS yet
 pocs.initialize()
-```
-The `simulator` argument is a list of hardware subsystems that should be replaced by simulators. For Huntsman we need to use the 'power' simulator because unlike PANOPTES we do not have a mains power supply monitor (yet). Other occasionally useful options that can be added to the list are 'night' (forces POCS to act as if its always nighttime to allow daytime testing) and 'weather' (ignores weather data and pretends the weather is always suitable for observing).
 
-#### Run POCS:
-```
+# Run POCS state machine
 pocs.run()
 ```
 This starts automated observing mode. Once running the only way to stop POCS is via POCS Shell, or by `Ctrl-c` in the IPython session where `pocs.run()` was called.
