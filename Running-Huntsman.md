@@ -31,7 +31,7 @@ Open both the external and internal webcams in browser tabs. The IP addresses an
 
 ### Dome lights
 
-The dome lights are currently controlled via LightPi (huntsman pi 8) which is running deConz using the ConBeeII USB zigbee gateway. A simple web GUI called Phoscon is used to manually interface with the lights from the controlled computer. The gateway name, address and password can be found in 'Huntsman zigbee light notes' in huntsman important documents. Instructions for a manual reset of the lights which can be done on site can also be found here. 
+The dome lights (wall lights and control computer monitor) can be controlled from the deCONZ (applications>Development>deCONZ) application.
 
 ## Weather
 
