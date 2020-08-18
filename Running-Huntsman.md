@@ -107,8 +107,8 @@ sudo rfcomm connect rfcomm0 20:13:11:05:17:32
 ```
 Use `huntsman-pocs` to control the shutter:
 ```
-from huntsman.dome.musca import HuntsmanDome
-from huntsman.utils import load_config
+from huntsman.pocs.dome.musca import HuntsmanDome
+from huntsman.pocs.utils import load_config
 config = load_config()
 dome = HuntsmanDome(config=config)
 dome.status()  # get info about battery voltage and shutter status
@@ -228,9 +228,9 @@ If it's not already running start IPython in the lower left panel of the `POCS` 
 ```
 from pocs.mount import create_mount_from_config
 from pocs.scheduler import create_scheduler_from_config 
+from pocs.core import POCS
 from huntsman.pocs.camera import create_cameras_from_config
 from huntsman.pocs.observatory import HuntsmanObservatory
-from pocs.core import POCS
 from huntsman.pocs.utils import load_config
 
 # Load Huntsman configuration
@@ -287,10 +287,10 @@ The following in an ipython session will setup and run POCS. Uncomment `os.envir
 ```python
 from pocs.mount import create_mount_from_config
 from pocs.scheduler import create_scheduler_from_config
-from huntsman.camera import create_cameras_from_config
-from huntsman.observatory import HuntsmanObservatory 
 from pocs.core import POCS
-from huntsman.utils import load_config
+from huntsman.pocs.camera import create_cameras_from_config
+from huntsman.pocs.observatory import HuntsmanObservatory 
+from huntsman.pocs.utils import load_config
 import os
 config = load_config()
 os.environ['POCSTIME'] = "2019-12-13 09:35:00"
