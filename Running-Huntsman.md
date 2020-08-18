@@ -219,19 +219,6 @@ Sometimes this can fail if the previous server was not shut down properly. In th
 sudo docker-compose -f docker-compose.huntsman.yml down
 ```
 
-## PEAS
-
-The purpose of PEAS is to periodically update the database used by POCS with new weather information. It is important to ensure the PEAS loop is up and running before starting POCS. This can be accomplished via PEAS shell: 
-
-```
-$cd $POCS
-$bin/peas_shell
-# Inside PEAS shell do:
-PEAS > load_weather
-# After it loads
-PEAS > start
-```
-
 ## Run POCS
 
 ### Method 1: IPython
@@ -241,10 +228,10 @@ If it's not already running start IPython in the lower left panel of the `POCS` 
 ```
 from pocs.mount import create_mount_from_config
 from pocs.scheduler import create_scheduler_from_config 
-from huntsman.camera import create_cameras_from_config
-from huntsman.observatory import HuntsmanObservatory
+from huntsman.pocs.camera import create_cameras_from_config
+from huntsman.pocs.observatory import HuntsmanObservatory
 from pocs.core import POCS
-from huntsman.utils import load_config
+from huntsman.pocs.utils import load_config
 
 # Load Huntsman configuration
 config = load_config()
