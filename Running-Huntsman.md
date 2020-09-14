@@ -62,6 +62,26 @@ For observing all of the outputs should be ON, except for the currently unused A
 
 If it is necessary to power cycle part of Huntsman it can be done my selecting 'Reboot' from the Plug Control drop down menu.
 
+## Nifi file sync with AAODC
+
+This is a service that automatically syncs all imaging data in `/var/huntsman/images`.
+
+Start it by running:
+
+```
+cd ~/AAO/Software/NiFi/minifi-0.5.0/
+./bin/minifi.sh start
+```
+
+Also note the following useful commands:
+
+```
+cd ~/AAO/Software/NiFi/minifi-0.5.0/
+grc tail -F logs/minifi-app.log
+./bin/minifi.sh status
+./bin/minifi.sh stop
+```
+
 ## DomePi
 
 Connect to the Dome Pi (huntsmanpi010) via SSH as user `huntsman`, i.e. `ssh -Y huntsman@<IP address>`. The IP address and password are in the Huntsman Device Info document. Once logged in to the Dome Pi join the byobu session by entering `byobu`.
