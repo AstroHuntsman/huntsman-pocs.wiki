@@ -202,7 +202,7 @@ The Pyro Camera Servers are run in `PiCams` byobu window, which should have one 
 
 *To start all camera servers at once you can use shift-F9 to enter a command for all of the panes in the current byobu window.*
 
-To see the camera logs (on the pi), type
+To see the camera logs (on the pi):
 ```
 grc tail -F -n 100 ${PANLOG}/run_device.py-all.log
 ```
