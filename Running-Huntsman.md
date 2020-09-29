@@ -202,18 +202,9 @@ The Pyro Camera Servers are run in `PiCams` byobu window, which should have one 
 
 *To start all camera servers at once you can use shift-F9 to enter a command for all of the panes in the current byobu window.*
 
-## Pyro Camera Logs
-
-The detailed logs for each distributed camera controller are displayed in the `PiLogs` byobu windows, which should have one pane for each camera controller, in the same order as in the `PiCams` window. If you need to (re)start the log viewers then select the required pane, if necessary SSH into the camera controller (`ssh <hostname>.local`), and start the log viewing with:
+To see the camera logs (on the pi), type
 ```
-cd $PANLOG
-grc tail -F -n 1000 pyro_camera_server.py-all.log 
-```
-
-Again it can be useful to use shift-F9 to start all the log viewing at once, though you'll have to add an escape character to the $:
-```
-cd \$PANLOG
-grc tail -F -n 1000 pyro_camera_server.py-all.log 
+grc tail -F -n 100 ${PANLOG}/run_device.py-all.log
 ```
 
 ## POCS logs
