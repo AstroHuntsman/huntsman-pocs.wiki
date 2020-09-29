@@ -247,8 +247,8 @@ If it's not already running start IPython in the lower left panel of the `POCS` 
 
 ```
 from pocs.mount import create_mount_from_config
-from pocs.scheduler import create_scheduler_from_config 
 from pocs.core import POCS
+from huntsman.pocs.scheduler import create_scheduler_from_config
 from huntsman.pocs.camera import create_cameras_from_config
 from huntsman.pocs.observatory import HuntsmanObservatory
 from huntsman.pocs.utils import load_config
@@ -306,8 +306,8 @@ The following in an ipython session will setup and run POCS. Uncomment `os.envir
 
 ```python
 from pocs.mount import create_mount_from_config
-from pocs.scheduler import create_scheduler_from_config
 from pocs.core import POCS
+from huntsman.pocs.scheduler import create_scheduler_from_config
 from huntsman.pocs.camera import create_cameras_from_config
 from huntsman.pocs.observatory import HuntsmanObservatory 
 from huntsman.pocs.utils import load_config
