@@ -15,4 +15,4 @@ To finalise the installation, you will need to do two things:
 - Export the `PANOPTES_CONFIG_HOST` environment variable in `/home/huntsman/.bashrc`.
 
 ### Step 5: Start the camera service
-The simplest way to start the camera service is to reboot the pi. **The latest docker images will be pulled automatically after reboot**. If all has gone well, the camera service will start automatically.
+The simplest way to start the camera service is to reboot the pi. **The latest docker images will be pulled automatically after reboot**. If all has gone well, the camera service will start automatically in the `camera-service` window of the `huntsman` `byobu` session.
