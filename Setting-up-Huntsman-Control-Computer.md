@@ -75,7 +75,7 @@ export PANDIR=/var/huntsman
 export PANLOG="${PANDIR}/logs"
 export POCS="${PANDIR}/POCS"
 export HUNTSMAN_POCS="${PANDIR}/huntsman-pocs"
-export PANOPTES_CONFIG_SERVER="0.0.0.0"
+export PANOPTES_CONFIG_HOST="0.0.0.0"
 export PANOPTES_CONFIG_PORT=6563
 export PANOPTES_CONFIG_FILE="${PANDIR}/huntsman-config/huntsman.yaml"
 EOF
