@@ -237,25 +237,21 @@ sudo docker-compose -f docker-compose.huntsman.yml down
 If it's not already running start IPython in the lower left panel of the `POCS` byobu window with `ipython`.
 
 ```
-from pocs.mount import create_mount_from_config
-from pocs.core import POCS
-from huntsman.pocs.scheduler import create_scheduler_from_config
-from huntsman.pocs.camera import create_cameras_from_config
+from panoptes.pocs.scheduler import create_scheduler_from_config
+from panoptes.pocs.mount import create_mount_from_config
+from panoptes.pocs.core import POCS
+from huntsman.pocs.camera.utils import create_cameras_from_config
 from huntsman.pocs.observatory import HuntsmanObservatory
-from huntsman.pocs.utils import load_config
-
-# Load Huntsman configuration
-config = load_config()
 
 # Create cameras (may take a few minutes)
 cameras = create_cameras_from_config()
 
 # Create mount
-mount = create_mount_from_config(config)
+mount = create_mount_from_config()
 mount.initialize()
 
 # Create the scheduler
-scheduler = create_scheduler_from_config(config)
+scheduler = create_scheduler_from_config()
 
 # Create the observatory
 observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler, with_autoguider=True, take_flats=True)
