@@ -44,7 +44,8 @@ To check the latest weather reading:
 ```
 http :5000/latest.json
 ```
-
+You can also check out Huntsman's dash weather monitor. Once connected to the VPN, in a web browser type <ip address of control computer>:<port number> to view it. These details are in the Huntsman hardware device info document. 
+ 
 It is also a good idea to check other weather resources, e.g.
 
 * [AAT Weather Data](http://aat-ops.anu.edu.au/AATdatabase/met.html)
