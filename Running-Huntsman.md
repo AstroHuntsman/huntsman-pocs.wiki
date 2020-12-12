@@ -258,7 +258,7 @@ scheduler = create_scheduler_from_config()
 observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler, with_autoguider=True, take_flats=True)
 
 # Create a POCS instance
-pocs = POCS(observatory, simulator=['power',])  # We do not control power using POCS yet
+pocs = POCS(observatory, simulators=['power',])  # We do not control power using POCS yet
 pocs.initialize()
 
 # Run POCS state machine
