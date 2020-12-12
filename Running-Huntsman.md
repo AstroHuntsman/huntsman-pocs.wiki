@@ -307,7 +307,7 @@ mount = create_mount_from_config(config)
 mount.initialize()
 scheduler = create_scheduler_from_config(config) 
 observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler, with_autoguider=True, take_flats=True) 
-pocs = POCS(observatory, simulator=['power','weather']) 
+pocs = POCS(observatory, simulators=['power','weather']) 
 pocs.initialize()
 pocs.run()    
 ```
