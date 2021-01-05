@@ -240,28 +240,4 @@ Should something not exist, for example a piece of hardware needs to be connecte
 
 Remember to always name your test files as test_.py into a subdirectory named 'test'.
 
-### Errors 
 
-Having a firm grasp on the use of errors in python is also a good practice to look into. A good place to start might be [here](https://docs.python.org/3/tutorial/errors.html).
-
-### Profile Timing
-
-Further into development, you may want to start profiling your code to test for code performance. A good starting place might be this [discussion](https://stackoverflow.com/questions/3045556/how-to-profile-my-code). 
-You may need a few things installed before proceeding with the following example.
-
-```
-$ brew install graphviz
-$ pip install cprofile_graph
-```
-
-Ensure you have the [metah](https://github.com/AstroHuntsman/metah) package for huntsman installed and cloned. Navigate to the directory, and run:
-
-```
-$ cprofile_graph <your_directory>/image_processing.py -o ../time.png 
-```
-
-**GNU Astronomy Utilities**
-[LINK!](https://www.gnu.org/software/gnuastro/manual/html_node/Science-and-its-tools.html)
- 
-~ This page is in development :) ~ 
- 
