@@ -188,6 +188,19 @@ pocs.run()
 ```
 
 ### Run POCS during the day
+```
+import os
+from panoptes.pocs.mount import create_mount_simulator
+from huntsman.pocs.utils.huntsman import create_huntsman_pocs
+
+os.environ["POCSTIME"] = "???"
+
+mount = create_mount_simulator()
+pocs = create_huntsman_pocs(with_dome=False, mount=mount, simulators=["power", "weather"])
+
+pocs.run()
+```
+
 
 #### Park Huntsman
 ```
