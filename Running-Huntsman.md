@@ -147,9 +147,7 @@ wish Musca_huntsman.tcl &
 
 # Starting huntsman-pocs
 
-## SSH into the main control computer
-
-Connect to the main control computer via SSH as user `huntsman`, i.e. `ssh -Y huntsman@<IP address>`. The IP address and password are in the Huntsman Device Info document.
+SSH into the main control computer and start or join a `byobu` session.
 
 ## Connect to the byobu session
 
