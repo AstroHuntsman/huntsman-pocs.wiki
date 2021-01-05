@@ -149,10 +149,6 @@ wish Musca_huntsman.tcl &
 
 SSH into the main control computer and start or join a `byobu` session.
 
-## Connect to the byobu session
-
-Once logged in to the main control computer join the byobu session by entering `byobu`.
-
 ## Start name/config server docker services
 
 The Pyro name server and config server need to be running before you can use Huntsman. Check if they are already running by doing:
@@ -164,9 +160,9 @@ If they are not already running, do:
 cd ${HUNTSMAN_POCS}/docker && docker-compose down && docker-compose up
 ```
 
-## Camera Servers
+## Camera Services
 
-The camera servers run on the Raspberry Pis and are responsible for exposing the cameras over the network. They are (re)started automatically on rebooting the pis. To restart a single pi, `ssh` into that pi and do `sudo reboot`. To restart all the pis, use the NPS.
+The camera servers run on the Raspberry Pis and are responsible for exposing the cameras over the network. They are (re)started automatically on rebooting the pis. To restart a single pi, `ssh` into that pi and do `sudo reboot`. To restart all the pis, use the NPS. To check the camera services are running, SSH onto the pi and join the `byobu` session.
 
 Note that the most recent version of `huntsman-pocs` will be pulled onto the pi following reboot.
 
