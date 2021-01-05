@@ -175,38 +175,19 @@ cd $PANLOG && grc tail -F -n 1000 ipython-all.log
 
 ## Run POCS
 
-### Method 1: IPython
-
-If it's not already running start IPython in the lower left panel of the `POCS` byobu window with `ipython`.
-
+`huntsman-pocs` should always be run from an `ipython` session inside a docker container. To start the docker container, do:
 ```
-from panoptes.pocs.scheduler import create_scheduler_from_config
-from panoptes.pocs.mount import create_mount_from_config
-from panoptes.pocs.core import POCS
-from huntsman.pocs.camera.utils import create_cameras_from_config
-from huntsman.pocs.observatory import HuntsmanObservatory
+docker exec -it -u huntsman pyro-name-server /bin/bash
+```
+Then start an `ipython` session. From there, do:
+```
+from huntsman.pocs.utils.huntsman import create_huntsman_pocs
 
-# Create cameras (may take a few minutes)
-cameras = create_cameras_from_config()
-
-# Create mount
-mount = create_mount_from_config()
-mount.initialize()
-
-# Create the scheduler
-scheduler = create_scheduler_from_config()
-
-# Create the observatory
-observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler, with_autoguider=True, take_flats=True)
-
-# Create a POCS instance
-pocs = POCS(observatory, simulators=['power',])  # We do not control power using POCS yet
-pocs.initialize()
-
-# Run POCS state machine
+pocs = create_huntsman_pocs(with_dome=True)
 pocs.run()
 ```
-This starts automated observing mode. Once running the only way to stop POCS is via POCS Shell, or by `Ctrl-c` in the IPython session where `pocs.run()` was called.
+
+### Run POCS during the day
 
 #### Park Huntsman
 ```
@@ -226,57 +207,7 @@ This command will park the mount (and, once implemented, the dome) then disconne
 
 To close connections to all hardware and start afresh first park (or power down) and then exit the IPython session with `Ctrl-d`. It is not normally necessary to shut down either the Camera Servers or the Name Server. These can be left running unless there is a need to update the software, or a problem with a camera.
 
-### Method 2: POCS Shell
-
 # Troubleshooting
-
-## Quick setup and run command sequence
-
-The following in an ipython session will setup and run POCS. Uncomment `os.environ` command to trick POCS into thinking it is time for evening twilight flats.
-
-```python
-from pocs.mount import create_mount_from_config
-from pocs.core import POCS
-from huntsman.pocs.scheduler import create_scheduler_from_config
-from huntsman.pocs.camera import create_cameras_from_config
-from huntsman.pocs.observatory import HuntsmanObservatory 
-from huntsman.pocs.utils import load_config
-import os
-config = load_config()
-os.environ['POCSTIME'] = "2019-12-13 09:35:00"
-cameras = create_cameras_from_config() 
-mount = create_mount_from_config(config)  
-mount.initialize()
-scheduler = create_scheduler_from_config(config) 
-observatory = HuntsmanObservatory(cameras=cameras, mount=mount, scheduler=scheduler, with_autoguider=True, take_flats=True) 
-pocs = POCS(observatory, simulators=['power','weather']) 
-pocs.initialize()
-pocs.run()    
-```
-
-## Checkout alternative branch
-
-First give access to your fork:
-```
-cd $POCS/../huntsman-pocs
-git remote add lspitler https://github.com/lspitler/huntsman-pocs.git
-git fetch lspitler
-```
-
-Then check out your branch and make sure its installed via setup.py:
-```
-git checkout remotes/lspitler/flat_field_debug
-python setup.py develop
-```
-
-Be sure to set back to default:
-
-```
-cd $POCS/../huntsman-pocs
-git checkout origin develop
-git pull origin develop
-python setup.py develop
-```
 
 ## Setting observing time to test different POCS states
 
