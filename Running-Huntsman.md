@@ -155,80 +155,28 @@ Connect to the main control computer via SSH as user `huntsman`, i.e. `ssh -Y hu
 
 Once logged in to the main control computer join the byobu session by entering `byobu`.
 
-byobu is a modern frontend for tmux/screen that enables persistent terminal sessions with multiple screens and panes. During Huntsman observing there will normally be 3 main windows, listed at the bottom of the terminal, named `POCS`, `PiLogs` and `PiCams`. Use F3/F4 to cycle through the windows, and `Ctrl-a` then an arrow key to move between panes within windows.
+## Start name/config server docker services
 
-For working on config files, etc., it is recommended to create a new window (F2) to use as your personal working space, and rename it accordingly (F8). There are numerous guides to byobu on the internet, e.g. [this cheatsheet](https://gist.github.com/devhero/7b9a7281db0ac4ba683f).
-
-## Pyro Name Server
-
-The Pyro Name Server runs on the main control computers and is used by POCS to discover and connect to the distributed devices (e.g. Raspberry Pi's) and the config server. The name server needs to be running when the camera servers on the camera controllers are started or stopped.
-
-The Pyro Name Server is normally run in a small pane in the top left of the POCS window. If it is not already running select the correct pane, then start it with
-
+The Pyro name server and config server need to be running before you can use Huntsman. Check if they are already running by doing:
 ```
-cd $HUNTSMAN_POCS
-scripts/pyro_name_server.py
+docker container ls
 ```
-
-It should not normally be necessary to restart the Name Server but if you do select its pane and `Ctrl-c` to stop it, then run `scripts/pyro_name_server.py` to start it again.
-
-## Pyro Configuration Server (config server)
-
-The config server should run on the main control computer and is used by the distributed devices (e.g. Raspberry Pi's) to obtain individual configuration information (e.g. device type, lens ID, filter, etc). The config server must be running before the devices will operate correctly.
-
-To run the server:
-
+If they are not already running, do:
 ```
-python $HUNTSMAN_POCS/scripts/start_config_server.py
+cd ${HUNTSMAN_POCS}/docker && docker-compose down && docker-compose up
 ```
-
-The configuration file required by the config server is called `device_info_local.yaml` and should be located in $HUNTSMAN-POCS/conf_files. In future, the config server should be able to generate the contents of `device_info_local.yaml` via the everything management system.
-
-A template for `device_info_local.yaml` is available in the Google Drive shared space.
 
 ## Camera Servers
 
-The camera servers run on the Raspberry Pis. The camera server(s) should be running before creating a POCS instance. Cameras without a running camera server will not be accessible from the control computer. The camera servers require the config server to be running.
+The camera servers run on the Raspberry Pis and are responsible for exposing the cameras over the network. They are (re)started automatically on rebooting the pis. To restart a single pi, `ssh` into that pi and do `sudo reboot`. To restart all the pis, use the NPS.
 
-To start the camera server:
-
-```
-cd $HUNTSMAN_POCS/docker/camera
-docker-compose run camera
-```
-
-To stop a camera server use `Ctrl-c`.
-
-The Pyro Camera Servers are run in `PiCams` byobu window, which should have one pane for each camera controller. To start a Camera Server select the corresponding pane, and if necessary SSH into the camera controller (`ssh <hostname>.local`, hostnames listed in the Huntsman Device Info document), and start/join a byobu session (`byobu`).  
-
-*To start all camera servers at once you can use shift-F9 to enter a command for all of the panes in the current byobu window.*
-
-To see the camera logs (on the pi):
-```
-grc tail -F -n 100 ${PANLOG}/run_device.py-all.log
-```
+Note that the most recent version of `huntsman-pocs` will be pulled onto the pi following reboot.
 
 ## POCS logs
 
 The main POCS logs are displayed in the right pane of the `POCS` byobu window. If they are not already being display then start the log viewing by selecting the pane and entering:
 ```
-cd $PANLOG
-grc tail -F -n 1000 ipython-all.log
-```
-
-## NGAS server
-
-The NGAS server is responsible for archiving data with AAO. This should be running on the control computer before POCS is run.
-
-```
-cd $PANDIR/dcngas 
-sudo docker-compose -f docker-compose.huntsman.yml up
-```
-
-Sometimes this can fail if the previous server was not shut down properly. In this case, run this first:
-
-```
-sudo docker-compose -f docker-compose.huntsman.yml down
+cd $PANLOG && grc tail -F -n 1000 ipython-all.log
 ```
 
 ## Run POCS
