@@ -193,7 +193,7 @@ import os
 from panoptes.pocs.mount import create_mount_simulator
 from huntsman.pocs.utils.huntsman import create_huntsman_pocs
 
-os.environ["POCSTIME"] = "???"
+os.environ["POCSTIME"] = "2020-10-09 09:00:00"  # Ready for flat fields
 
 mount = create_mount_simulator()
 pocs = create_huntsman_pocs(with_dome=False, mount=mount, simulators=["power", "weather"])
