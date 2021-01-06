@@ -195,8 +195,10 @@ from huntsman.pocs.utils.huntsman import create_huntsman_pocs
 
 os.environ["POCSTIME"] = "2020-10-09 09:00:00"  # Ready for flat fields
 
-mount = create_mount_simulator()
-pocs = create_huntsman_pocs(with_dome=False, mount=mount, simulators=["power", "weather"])
+mount = create_mount_simulator()  # Use a mount simulator to prevent mount slewing issues
+
+# Make POCS instance without dome for Sun/weather safety
+pocs = create_huntsman_pocs(mount=mount, simulators=["power", "weather"], with_dome=False, with_autoguider=False)
 
 pocs.run()
 ```
