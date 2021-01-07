@@ -193,7 +193,7 @@ import os
 from panoptes.pocs.mount import create_mount_simulator
 from huntsman.pocs.utils.huntsman import create_huntsman_pocs
 
-os.environ["POCSTIME"] = "2020-10-09 09:00:00"  # Ready for flat fields
+os.environ["POCSTIME"] = "2020-10-09 08:30:00"  # You may get `FileExistsError`s if the date has already been used
 
 mount = create_mount_simulator()  # Use a mount simulator to prevent mount slewing issues
 
