@@ -132,7 +132,8 @@ from huntsman.pocs.dome.musca import HuntsmanDome
 from huntsman.pocs.utils.config import get_config
 config = get_config('dome')
 dome = HuntsmanDome(config=config)
-dome.status() # get info about battery voltage and shutter status
+dome.status  # get info about battery voltage and shutter status
+
 dome.open()
 dome.close()
 ```
