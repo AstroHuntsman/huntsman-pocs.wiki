@@ -158,7 +158,7 @@ If nothing is up, you must go to the top of this page and start various things l
 
 ## Open weather info for SSO
 
-TBA.
+See this [section](https://github.com/AstroHuntsman/huntsman-pocs/wiki/Running-Huntsman#weather).
 
 ## Log onto the control computer
 
