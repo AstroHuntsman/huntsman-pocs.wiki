@@ -152,7 +152,7 @@ These are the main instructions for running Huntsman when everything is already 
  - TSX
  - telescope mount
  - connect TSX to the dome, mount, autoguider
- - if the Dome was manually parked, then you might need to Slew to 360 to home it.
+ - if the Dome was manually parked, then you might need to Slew to 300 to home it.
 
 If nothing is up, you must go to the top of this page and start various things like mounts, etc.
 
@@ -162,7 +162,7 @@ TBA.
 
 ## Log onto the control computer
 
-SSH into the main control computer and start or join a `byobu` session. Should be named `Huntsman` (list all by `byobu list-sessions`). There are 5 windows:
+SSH into the main control computer and start or join a `byobu` session. Should be named `Huntsman` (list all by `byobu list-sessions`). There are 4 windows:
 
  - docker configure server 
  - ipython (where you run POCS)
@@ -173,7 +173,7 @@ SSH into the main control computer and start or join a `byobu` session. Should b
 
 We have a private repo where config files are stored. You can get the latest version with this command:
 ```
-cd ${HUNTSMAN_POCS}/huntsman-config && git pull
+cd ${PANDIR}/huntsman-config && git pull
 ```
 
 ## Camera Services
@@ -195,10 +195,10 @@ cd ${HUNTSMAN_POCS}/docker && docker-compose down && docker-compose pull && dock
 
 The main POCS logs are displayed in the right pane of the `POCS` `byobu` window. If they are not already being display then start the log viewing by selecting the pane and entering:
 ```
-cd $PANLOG && grc tail -F -n 1000 ipython-all.log
+cd $PANLOG && tail -F -n 1000 panoptes.log
 ```
 
-To access the individual camera logs, you must log in and go into the `byobu`.
+To access the individual camera logs, you must log in and go into the `byobu` of the pi hosting a camera.
 
 ## Run POCS
 
@@ -218,9 +218,9 @@ If there is an error (e.g. connecting to dome), it is OK to kill the `run()` and
 
 ### How to shutdown
 
-Not needed because POCS will automatically.
+Not needed because POCS will automatically shut down.
 
-The dome currently doesn't park, so you need to Park it in TSX manually.
+But the dome currently doesn't park, so you need to Park it in TSX manually by Slewing to 300 degrees.
 
 ### Modify POCS time so you can simulate night time during the day
 ```
@@ -252,7 +252,7 @@ pocs.park()
 ```
 When running POCS should automatically park at the end of the night, or if the weather becomes unsuitable. If you have stopped POCS and need to manually park Huntsman however this is the command to do it. 
 
-At the moment this only parks the mount, it does not close the dome shutter or rotate the dome to the park position. To close the dome shutter use the Musca GUI, and to park the dome at the correct position use the Dome tab in TheSkyX. After the mount has finished parking click 'GotoAz' and enter 30 degrees. Once the dome has rotated into position click 'Park' to ensure it stays put.
+At the moment this only parks the mount, it does not close the dome shutter or rotate the dome to the park position. To close the dome shutter use the Musca GUI, and to park the dome at the correct position use the Dome tab in TheSkyX. After the mount has finished parking click 'GotoAz' and enter 300 degrees. Once the dome has rotated into position click 'Park' to ensure it stays put.
 
 #### Power down mount etc. Not really.
 ```
