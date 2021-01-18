@@ -148,31 +148,56 @@ wish Musca_huntsman.tcl &
 
 # Starting huntsman-pocs
 
-SSH into the main control computer and start or join a `byobu` session.
+These are the main instructions for running Huntsman when everything is already up, including:
+ - TSX
+ - telescope mount
+ - ?
 
-## Start name/config server docker services
+If nothing is up, you must go to the top of this page and start various things like mounts.
 
-The Pyro name server and config server need to be running before you can use Huntsman. Check if they are already running by doing:
+## Open weather info for SSO
+
+TBA.
+
+## Log onto the control computer
+
+SSH into the main control computer and start or join a `byobu` session. Should be named `Huntsman` (list all by `byobu list-sessions`). There are 5 windows:
+
+ - docker configure server 
+ - ipython (where you run POCS)
+ - weather
+ - logs
+
+## Update config files
+
+We have a private repo where config files are stored. You can get the latest version with this command:
 ```
-docker container ls
-```
-If they are not already running, do:
-```
-cd ${HUNTSMAN_POCS}/docker && docker-compose down && docker-compose up
+cd ${HUNTSMAN_POCS}/huntsman-config && git pull
 ```
 
 ## Camera Services
 
-The camera servers run on the Raspberry Pis and are responsible for exposing the cameras over the network. They are (re)started automatically on rebooting the pis. To restart a single pi, `ssh` into that pi and do `sudo reboot`. To restart all the pis, use the NPS. To check the camera services are running, SSH onto the pi and join the `byobu` session.
+The camera servers run on the Raspberry Pis and are responsible for exposing the cameras over the network. They are (re)started automatically on rebooting the pis. To restart a single pi, `ssh` into that pi and do `sudo reboot`. To restart all the pis, use the NPS. 
 
 Note that the most recent version of `huntsman-pocs` will be pulled onto the pi following reboot.
 
+A full reboot via the NPS will take about 2 minutes. Don't run POCS until these are back up. To check the camera services are running, SSH onto the pi and join the `byobu` session.
+
+## Start name/config server docker services
+
+In the Docker byobu window, start up the Pyro name server and config server. To do this do:
+```
+cd ${HUNTSMAN_POCS}/docker && docker-compose down && docker-compose pull && docker-compose up
+```
+
 ## POCS logs
 
-The main POCS logs are displayed in the right pane of the `POCS` byobu window. If they are not already being display then start the log viewing by selecting the pane and entering:
+The main POCS logs are displayed in the right pane of the `POCS` `byobu` window. If they are not already being display then start the log viewing by selecting the pane and entering:
 ```
 cd $PANLOG && grc tail -F -n 1000 ipython-all.log
 ```
+
+To access the individual camera logs, you must log in and go into the `byobu`.
 
 ## Run POCS
 
@@ -180,15 +205,17 @@ cd $PANLOG && grc tail -F -n 1000 ipython-all.log
 ```
 docker exec -it -u huntsman pyro-name-server /bin/bash
 ```
-Then start an `ipython` session. From there, do:
+Then start an `ipython` session in the right `byobu` session. From there, do:
 ```
 from huntsman.pocs.utils.huntsman import create_huntsman_pocs
 
-pocs = create_huntsman_pocs(with_dome=True)
+pocs = create_huntsman_pocs(with_dome=True, simulators=["power"])
 pocs.run()
 ```
 
-### Run POCS during the day
+If there is an error (e.g. connecting to dome), it is OK to kill the `run()` and restart the `ipython` session until it works.
+
+### Modify POCS time so you can simulate night time during the day
 ```
 import os
 from panoptes.pocs.mount import create_mount_simulator
@@ -204,6 +231,14 @@ pocs = create_huntsman_pocs(mount=mount, simulators=["power", "weather"], with_d
 pocs.run()
 ```
 
+
+#### If you need to close the dome manually
+
+If you need to close the dome, just run the following commands:
+
+```
+pocs.
+```
 
 #### Park Huntsman
 ```
