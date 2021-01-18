@@ -151,9 +151,10 @@ wish Musca_huntsman.tcl &
 These are the main instructions for running Huntsman when everything is already up, including:
  - TSX
  - telescope mount
- - ?
+ - connect TSX to the dome, mount, autoguider
+ - if the Dome was manually parked, then you might need to Slew to 360 to home it.
 
-If nothing is up, you must go to the top of this page and start various things like mounts.
+If nothing is up, you must go to the top of this page and start various things like mounts, etc.
 
 ## Open weather info for SSO
 
@@ -215,6 +216,12 @@ pocs.run()
 
 If there is an error (e.g. connecting to dome), it is OK to kill the `run()` and restart the `ipython` session until it works.
 
+### How to shutdown
+
+Not needed because POCS will automatically.
+
+The dome currently doesn't park, so you need to Park it in TSX manually.
+
 ### Modify POCS time so you can simulate night time during the day
 ```
 import os
@@ -231,13 +238,12 @@ pocs = create_huntsman_pocs(mount=mount, simulators=["power", "weather"], with_d
 pocs.run()
 ```
 
-
 #### If you need to close the dome manually
 
 If you need to close the dome, just run the following commands:
 
 ```
-pocs.
+pocs.observatory.close_dome()
 ```
 
 #### Park Huntsman
@@ -248,7 +254,7 @@ When running POCS should automatically park at the end of the night, or if the w
 
 At the moment this only parks the mount, it does not close the dome shutter or rotate the dome to the park position. To close the dome shutter use the Musca GUI, and to park the dome at the correct position use the Dome tab in TheSkyX. After the mount has finished parking click 'GotoAz' and enter 30 degrees. Once the dome has rotated into position click 'Park' to ensure it stays put.
 
-#### Power down
+#### Power down mount etc. Not really.
 ```
 pocs.power_down()
 ```
@@ -259,6 +265,14 @@ This command will park the mount (and, once implemented, the dome) then disconne
 To close connections to all hardware and start afresh first park (or power down) and then exit the IPython session with `Ctrl-d`. It is not normally necessary to shut down either the Camera Servers or the Name Server. These can be left running unless there is a need to update the software, or a problem with a camera.
 
 # Troubleshooting
+
+## When cameras fail
+
+Start over from the [top](https://github.com/AstroHuntsman/huntsman-pocs/wiki/Running-Huntsman#starting-huntsman-pocs).
+
+## Fix dome
+
+In a separate `byobu` session start up the dome as described [here](https://github.com/AstroHuntsman/huntsman-pocs/wiki/Running-Huntsman#dome-shutter) to get the instance and debug it.
 
 ## Setting observing time to test different POCS states
 
