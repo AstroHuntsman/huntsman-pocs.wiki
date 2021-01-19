@@ -204,7 +204,7 @@ To access the individual camera logs, you must log in and go into the `byobu` of
 
 `huntsman-pocs` should always be run from an `ipython` session inside a docker container. To start the docker container, do:
 ```
-docker exec -it -u huntsman pyro-name-server /bin/bash
+docker exec -it -u huntsman pocs-control /bin/bash
 ```
 Then start an `ipython` session in the right `byobu` session. From there, do:
 ```
