@@ -202,7 +202,7 @@ To access the individual camera logs, you must log in and go into the `byobu` of
 
 ## Run POCS
 
-`huntsman-pocs` should always be run from an `ipython` session inside a docker container. To start the docker container, do:
+`huntsman-pocs` should always be run from an `ipython` session inside the docker container named `pocs-control`. To start the docker container, do:
 ```
 docker exec -it -u huntsman pocs-control /bin/bash
 ```
