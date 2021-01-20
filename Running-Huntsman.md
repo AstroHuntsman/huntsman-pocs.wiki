@@ -321,5 +321,15 @@ sudo systemctl reboot --firmware-setup
 ```
 The normal method of pressing a specific key during start up does not appear to work for the control computer.
 
+## Wake On Lan for control computer
+If the control computer is powered down it can be powered on by sending a "magic packet" from another device on the network. This can be done using a python module called `wakeonlan` (installed on domepi) and the control computers MAC address.
+To power on the control computer using WOL, ssh into the domepi and run the following,
+```
+python
+from wakeonlan import send_magic_packet
+
+send_magic_packet("<insert control comp MAC address here>")
+```
+
 ## Dome Home position not triggering
 Occasionally the dome controller will stop detecting when the dome passes the home position. This seems to occur when moving the dome for the first time after a couple of days of inactivity. Manually (or through TheSkyX GUI) sending the dome back and forth over the home position (using webcam for reference) appears to "fix" the problem. Restarting the dome control server running on the domepi also appears to help.
