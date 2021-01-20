@@ -128,10 +128,9 @@ sudo rfcomm connect rfcomm0 20:13:11:05:17:32
 ```
 Use `huntsman-pocs` to control the shutter:
 ```
-from huntsman.pocs.dome.musca import HuntsmanDome
-from huntsman.pocs.utils.config import get_config
-config = get_config('dome')
-dome = HuntsmanDome(config=config)
+from huntsman.pocs.dome import create_dome_from_config
+
+dome = create_dome_from_config()
 dome.status  # get info about battery voltage and shutter status
 
 dome.open()
