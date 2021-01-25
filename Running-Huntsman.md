@@ -161,7 +161,11 @@ See this [section](https://github.com/AstroHuntsman/huntsman-pocs/wiki/Running-H
 
 ## Log onto the control computer
 
-SSH into the main control computer and start or join a `byobu` session. Should be named `Huntsman` (list all by `byobu list-sessions`). There are 4 windows:
+SSH into the main control computer and start or join a `byobu` session. Should be named `Huntsman` (list all by `byobu list-sessions`). 
+
+If no byobu is running, it can be started by navigating to `/var/huntsman/huntsman-pocs/scripts` and then run `python byobu_startup.py` to start the byobu. 
+
+There are 4 windows:
 
  - docker configure server 
  - ipython (where you run POCS)
