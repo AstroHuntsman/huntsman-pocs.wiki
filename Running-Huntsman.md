@@ -196,7 +196,7 @@ In the Docker byobu window, start up the Pyro name server and config server. To 
 cd ${HUNTSMAN_POCS}/docker && docker-compose down && docker-compose pull && docker-compose up
 ```
 
-You should also pull the latest `huntsman-config` for any target and config parameter changes in `/var/huntsman/huntsman_config`
+You should also pull the latest `huntsman-config` for any target and config parameter changes in `/var/huntsman/huntsman-config`
 
 ## POCS logs
 
