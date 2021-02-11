@@ -172,3 +172,20 @@ If there is an error in doing so, maybe check if it is mounted or not, and unmou
 ```
 $ umount /var/huntsman/images 
 ```
+
+### 14) UDEV rules
+
+You will also need to add some rules to the jetson to be able to use the astromechanics focuser. 
+
+```
+$ cd /etc/udev/rules.d
+$ nano astromech.rules
+```
+In the new file place:
+
+```
+#ASTROMECHANICS
+SUBSYSTEMS=="usb",  ATTRS{id_vendor}=="0403", ATTRS{id_product}=="6001", ATTRS{serial}=="AG0JKSV1", ATTRS{manufacturer}=="FTDI", GROUP="plugdev", MODE="0664"
+```
+
+And save! 
