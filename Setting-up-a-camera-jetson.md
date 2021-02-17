@@ -192,11 +192,17 @@ And save!
 
 # Tips and Tricks 
 
-If the /.bashrc is not being sourced, add this to a `~/.bash_profile`
+If the `/.bashrc` is not being sourced, add this to a `~/.bash_profile`
 
 ```
 # include .bashrc if it exists
 if [ -f "$HOME/.bashrc" ]; then
     . "$HOME/.bashrc"
 fi
+```
+
+If you are dealing with a Jetson that is fitted with an AstroMechanics focuser, you should also add this to the volumes section of `docker-compose.yaml` file on in the jetson - if this has not been updated yet - you will need to disable docker-compose file pulling on the jetson as well or this change will be written over on camera service restart:
+
+```
+      - /dev/serial/by-id:/dev/serial/by-id
 ```
