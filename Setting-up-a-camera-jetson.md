@@ -189,3 +189,14 @@ SUBSYSTEMS=="usb",  ATTRS{id_vendor}=="0403", ATTRS{id_product}=="6001", ATTRS{s
 ```
 
 And save! 
+
+# Tips and Tricks 
+
+If the /.bashrc is not being sourced, add this to a `~/.bash_profile`
+
+```
+# include .bashrc if it exists
+if [ -f "$HOME/.bashrc" ]; then
+    . "$HOME/.bashrc"
+fi
+```
