@@ -124,7 +124,7 @@ Click the Telescope button to open the telescope mount tab. If the mount status 
 
 The Huntsman dome shutter is controlled by a microcontroller attached to the dome called Musca (a 'fly on the wall'). In normal operation this should be controlled by POCS (not yet, at the time of writing), but there is also a Tcl/Tk GUI app which can be used to manually open or close the shutter or check on the status of the dome battery and its solar charger. 
 
-First connect control computer to the Musca/TinyOS bluetooth device. This should be done automatically upon boot, if the shutter is not connected you can try and restart the services using (see huntsman_import_docs:
+First connect control computer to the Musca/TinyOS bluetooth device. This should be done automatically upon boot, if the shutter is not connected you can try and restart the services using (see `huntsman_import_docs/subsystems/dome/Bluetooth_setup`):
 ```
 systemctl start HuntsmanShutterConnection.service
 ```
