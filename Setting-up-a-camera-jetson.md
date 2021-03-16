@@ -50,6 +50,10 @@ sudo adduser huntsman
 sudo addgroup panoptes
 sudo usermod -a -G users,sudo,dialout,plugdev,docker,i2c,input,gpio,panoptes huntsman
 ```
+**Important:** Switch users to the `huntsman` user: 
+```
+sudo su huntsman
+```
 
 ### 5) Permissions 
 
