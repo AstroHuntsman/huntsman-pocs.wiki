@@ -155,10 +155,10 @@ These can be tricky to install on the jetson because of `cryptography`. To force
 
 ```
 sudo apt-get -y install python3-pip
-pip install setuptools_rust
+pip3 install setuptools_rust
 sudo apt-get install build-essential libssl-dev libffi-dev python-dev
-pip install cryptography
-pip install docker-compose
+pip3 install cryptography
+pip3 install docker-compose
 ```
 
 If there are problems using docker-compose afterwards, do a reboot. Now, the camera server should start in a byobu by itself. To check, just type `$ byobu` 
