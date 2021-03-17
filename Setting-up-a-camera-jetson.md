@@ -105,7 +105,7 @@ cat .ssh/id_rsa.pub | ssh huntsman@XX.XX.XX.XX 'cat >> .ssh/authorized_keys'
 
 Where huntsman@XX.XX.XX.XX is the address of the jetson (change as needed)
 
-Now copy the jetson public key over to the control computer (change control comp ip as necessary)
+Now copy the jetson public key over to the control computer (change control comp ip as necessary). You will also need to ensure a new ssh key has been generated for the huntsman user. To check if this has been done check the output of `cat ~/.ssh/id_rsa.pub` which should contain a comment of the form `username@hostname` at the end of the file. The username should be `huntsman` (not `root`) and the hostname should match the hostname set for the jetson earlier.
 
 ```
 ssh-copy-id -i ~/.ssh/id_rsa.pub huntsman@XX.XX.XX.XXX
