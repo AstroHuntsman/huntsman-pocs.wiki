@@ -10,7 +10,7 @@ Now you can log in remotely, and you can unplug the monitor if you like
 
 ### 2) Change the hostname 
 
-Follow the huntsman naming convention of jetsmanXXX
+Follow the huntsman naming convention of jetsXXX
 
 ```
 sudo apt-get update
