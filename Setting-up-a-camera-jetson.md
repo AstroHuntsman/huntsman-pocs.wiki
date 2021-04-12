@@ -16,7 +16,7 @@
 
 5) Once off, move the pin from H for host, to D for device. Push it down firmly. Orientation of the pin is given on the google docs images.  
 
-6) Replace cabling and replace screws. The USB port 1 will now be in device mode. 
+6) Replace cabling. Orientate the heat sink so the heat sink markers on the base of it are over the grey contact points. Replace screws. The USB port 1 will now be in device mode. 
 
 # Set Up Software + OS
 
