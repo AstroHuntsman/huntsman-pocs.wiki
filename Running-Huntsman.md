@@ -197,14 +197,18 @@ Note that the most recent version of `huntsman-pocs` will be pulled onto the pi 
 
 A full reboot via the NPS will take about 2 minutes. Don't run POCS until these are back up. To check the camera services are running, SSH onto the pi and join the `byobu` session.
 
-## Start name/config server docker services
+## Start huntsman-pocs docker services
 
-In the Docker byobu window, start up the Pyro name server and config server. To do this do:
+In the Docker byobu window, start up the `huntsman-pocs` docker services:
 ```
-cd ${HUNTSMAN_POCS}/docker && git pull && docker-compose down && docker-compose pull && docker-compose up
+cd ${PANDIR}/huntsman-config
+git pull
+docker-compose down
+docker system prune -f
+docker volume prune -f
+docker-compose pull
+docker-compose up
 ```
-
-You should also pull the latest `huntsman-config` for any target and config parameter changes in `/var/huntsman/huntsman-config`
 
 ## POCS logs
 
