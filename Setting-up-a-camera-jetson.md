@@ -20,6 +20,10 @@
 
 6) Replace cabling. Orientate the heat sink so the heat sink markers on the base of it are over the grey contact points. Replace screws. The USB port 1 will now be in device mode. 
 
+# Re-Imaging 
+
+### The jetson's can't be re-imaged like the pi's because they don't have removable memory. They must be put into device mode, and then re-imaged using usb port 1, and a female to female usb cable. 
+
 # Set Up Software + OS
 
 ### Below are the steps to create a camera jetson for Huntsman from scratch, and without cloud init. 
