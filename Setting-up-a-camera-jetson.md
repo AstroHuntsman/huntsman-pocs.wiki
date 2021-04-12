@@ -22,11 +22,24 @@ Below are the steps to put a camera jetson into device mode to be able to re-ima
 
 # Re-Imaging 
 
-### The jetson's can't be re-imaged like the pi's because they don't have removable memory. They must be put into device mode, and then re-imaged using usb port 1, and a female to female usb cable. 
+The jetson's can't be re-imaged like the pi's because they don't have removable memory. They must be put into device mode, and then re-imaged using usb port 1, and a female to female usb cable. 
+
+### 1) Download the software
+The OS or "BSP" as it is called, is a combination of the usual nvidia jetpack OS, plus some extra features to make the hardware on the floyd carried box work. The version we are using with the jetsons can be found in the `Backup version BSP` in the huntsman important documents directory `huntsman_important_documents/subsystems/camera computers/floyd-jetbox info`
+
+### 2) Start the Jetson up in recovery mode
+Look for the hole with 'rec' on the front of the jetson. Using a small tool or paperclip hold the button down, and connect the jetson to power. Keep the button held down until you can see a green light on through the DC power port inside the floyd case. 
+
+### 3) Connect to host computer 
+Using either a mac or linux machine, connect usb type 2 port 1 on the jetson to a usb port on your computer. You will need a female to female cable to do this. To check if a connection has been made, on mac in a terminal type 
+```system_profiler SPUSBDataType```
+Or if you are using a linux machine type
+``` lsusb```
+All avaible USB devices should be listed. If the connection has been made, one of them will be `Manufacturer: NVIDIA Corp.`
 
 # Set Up Software + OS
 
-### Below are the steps to create a camera jetson for Huntsman from scratch, and without cloud init. 
+Below are the steps to create a camera jetson for Huntsman from scratch, and without cloud init. 
 
 ### 1) Initial boot
 
