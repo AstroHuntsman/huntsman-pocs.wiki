@@ -201,7 +201,7 @@ A full reboot via the NPS will take about 2 minutes. Don't run POCS until these 
 
 In the Docker byobu window, start up the `huntsman-pocs` docker services:
 ```
-cd ${PANDIR}/huntsman-config
+cd ${PANDIR}/huntsman-config/conf_files/pocs
 git pull
 docker-compose down
 docker system prune -f
