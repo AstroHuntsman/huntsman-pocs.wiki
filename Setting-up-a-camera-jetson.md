@@ -1,12 +1,21 @@
 # Device Mode
 
-### Below are the steps to put a camera jetson into device mode to be able to re-image it. 
+### Below are the steps to put a camera jetson into device mode to be able to re-image it. There are photos accompanying these instructions on the huntsman important docs google drive. **Please carefully review the photos before starting.**
 
 1) You will need:
 - a phillips head screwdriver
 - a pair of long nose tweezers (long nose pliers are too big) 
 
-![](https://drive.google.com/file/d/1AZNwRbuq1Oh41DcHdvi8x5tHhJbydfCQ/view?usp=sharing)
+2) Unscrew the heat sink - some of the screws might be different sizes but there is no rhyme or reason to the positioning - for some jetsons the screws are all the same. 
+
+3) Push the excessive cabling aside to see the H D pin next to the usb 2 ports 
+
+4) With the tweezers carefully remove the cap on the pin. It is secured tightly, so just gently encourage it up and off. 
+
+5) Once off, move the pin from H for host, to D for device. Push it down firmly. Orientation of the pin is given on the google docs images.  
+
+6) Replace cabling and replace screws. The USB port 1 will now be in device mode. 
+
 # Set Up Software + OS
 
 ### Below are the steps to create a camera jetson for Huntsman from scratch, and without cloud init. 
