@@ -2,8 +2,11 @@
 
 ### Below are the steps to put a camera jetson into device mode to be able to re-image it. 
 
+1) You will need:
+- a phillips head screwdriver
+- a pair of long nose tweezers (long nose pliers are too big) 
 
-
+![](https://drive.google.com/file/d/1AZNwRbuq1Oh41DcHdvi8x5tHhJbydfCQ/view?usp=sharing)
 # Set Up Software + OS
 
 ### Below are the steps to create a camera jetson for Huntsman from scratch, and without cloud init. 
