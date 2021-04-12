@@ -6,6 +6,8 @@
 - a phillips head screwdriver
 - a pair of long nose tweezers (long nose pliers are too big) 
 
+**Ensure that none of your tools are magnetised before starting**
+
 2) Unscrew the heat sink - some of the screws might be different sizes but there is no rhyme or reason to the positioning - for some jetsons the screws are all the same. 
 
 3) Push the excessive cabling aside to see the H D pin next to the usb 2 ports 
