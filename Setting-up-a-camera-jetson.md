@@ -1,6 +1,6 @@
 # Device Mode
 
-### Below are the steps to put a camera jetson into device mode to be able to re-image it. There are photos accompanying these instructions on the huntsman important docs google drive.
+### Below are the steps to put a camera jetson into device mode to be able to re-image it. There are photos accompanying these instructions on the huntsman important docs google drive under `/huntsman_important_documents/subsystems/nvidia/Jetson Setup Accompanying Notes`.
 
  _**Please carefully review the photos before starting.**_
 
