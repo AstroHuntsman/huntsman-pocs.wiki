@@ -32,9 +32,43 @@ Look for the hole with 'rec' on the front of the jetson. Using a small tool or p
 
 ### 3) Connect to host computer 
 Using either a mac or linux machine, connect usb type 2 port 1 on the jetson to a usb port on your computer. You will need a female to female cable to do this. To check if a connection has been made, on mac in a terminal type 
-```system_profiler SPUSBDataType```
+
+```
+system_profiler SPUSBDataType
+```
+
 Or if you are using a linux machine type
-``` lsusb```
+
+``` 
+lsusb
+```
+
+### 4) Prepare the image
+The folder dowloaded from the link in the important docs page will be named `Floyd NX BSP v2.0 20201022`. Navigate to where you are storing it. 
+
+```
+cd /Desktop/Floyd NX BSP v2.0 20201022
+```
+Extract the contents of the tar file with the OS - this may take some time 
+
+```
+sudo tar -pxvzf dsc-floyd-nx-release-2.0-20201022.tar.gz
+```
+
+### 5) Flash the images 
+
+Navigate to the extracted directory 
+
+```
+cd Linux_for_Tegra
+```
+
+And flash the image onto the nvidia device 
+
+```
+sudo ./flash.sh jetson-xavier-nx-devkit-emmc mmcblk0p1
+```
+
 All avaible USB devices should be listed. If the connection has been made, one of them will be `Manufacturer: NVIDIA Corp.`
 
 # Set Up Software + OS
