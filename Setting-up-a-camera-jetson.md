@@ -43,7 +43,7 @@ Or if you are using a linux machine type
 lsusb
 ```
 
-### 4) Prepare the image
+### 4a) Prepare the image (Diamond Systems)
 The folder dowloaded from the link in the important docs page will be named `Floyd NX BSP v2.0 20201022`. Navigate to where you are storing it. 
 
 ```
@@ -54,6 +54,10 @@ Extract the contents of the tar file with the OS - this may take some time
 ```
 sudo tar -pxvzf dsc-floyd-nx-release-2.0-20201022.tar.gz
 ```
+
+### 4b) Prepare the image (NVIDIA)
+
+First, download the required files (BSP and sample root filesystem) from the [NVIDIA L4T archive](https://developer.nvidia.com/embedded/linux-tegra-archive).
 
 ### 5) Flash the images 
 
