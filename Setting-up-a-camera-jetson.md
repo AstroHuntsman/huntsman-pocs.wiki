@@ -55,7 +55,7 @@ Extract the contents of the tar file with the OS - this may take some time
 sudo tar -pxvzf dsc-floyd-nx-release-2.0-20201022.tar.gz
 ```
 
-### 4 alternative) Prepare the image (NVIDIA)
+### Alternative: Prepare the image (NVIDIA)
 
 Download the required files (BSP and sample root filesystem) from the [NVIDIA L4T archive](https://developer.nvidia.com/embedded/linux-tegra-archive). e.g.:
 ```
