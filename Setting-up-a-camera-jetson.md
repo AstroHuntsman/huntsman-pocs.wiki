@@ -303,3 +303,24 @@ If you are dealing with a Jetson that is fitted with an AstroMechanics focuser, 
 ```
       - /dev/serial/by-id:/dev/serial/by-id
 ```
+
+# IMPORTANT
+
+To get the nvme M.2 card to be recognised to you need to install `nvme-cli` and reboot the jetson before trying 
+
+```
+sudo apt-get install -y nvme-cli
+```
+
+Now reboot, and test if the card can be read 
+
+```
+lsblk -f
+```
+
+Now lets check we can read and write to it. To do so:
+
+```
+sudo mount /dev/nvme0n1p1 /media
+
+```
