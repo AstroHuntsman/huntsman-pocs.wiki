@@ -126,7 +126,7 @@ sudo mount /dev/nvme0n1p1 /media
 But if you can see it after doing `lsblk -f` you're ready to move to the next step. 
 
 Now follow [these instructions](https://www.seeedstudio.com/blog/2020/06/22/boot-jetson-xavier-from-m-2-ssd/) to boot from the M.2
-In order to prepare the SSD for booting. We want 16GB of swap space, and a partition called SAM520SSD. 
+In order to prepare the SSD for booting. We want 16GB of swap space, and a partition called SAM512SSD. 
 
 When you get to step 2, create a folder called `Development` in the home directory, to clone git repos that are stored locally to this folder 
 
