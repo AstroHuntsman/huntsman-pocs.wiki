@@ -148,6 +148,9 @@ Then copy the rootfs file to your SSD
 ```
 ./copy-rootfs-ssd.sh
 ```
+
+**The jetson will lose internet connection and reboot during this process**
+
 And finally run 
 
 ```
