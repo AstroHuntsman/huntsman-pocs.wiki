@@ -91,11 +91,74 @@ All avaible USB devices should be listed. If the connection has been made, one o
 
 # Installing the M.2 Memory
 
-The instructions to do this with images are under `/huntsman_important_documents/subsystems/nvidia/Jetson Installing M.2 Memory`.
+The instructions to install the hardware with pics is under `/huntsman_important_documents/subsystems/nvidia/Jetson Installing M.2 Memory`.
 
-# Set Up Software + OS
+# Set Up Software + OS NVIDIA Version
 
-Below are the steps to create a camera jetson for Huntsman from scratch, and without cloud init. 
+Below are the steps to create a camera jetson for Huntsman from scratch, and without cloud init using the Nvidia provided OS + Jetpack. 
+
+### 1) Initial boot 
+
+Plug it in to a monitor, with keyboard, mouse, and an ethernet connection and let it do its first boot. You will be asked to setup through where you are located (Sydney) keyboard preference (US) and a few other house keeping things.
+
+When you get to the user set up screen, `username: huntsman` and `computer name: jetsonXXX` should be the settings. Replace XXX with the jetson number based on its serial number. The password will be in the hardware info docs. The jetson will now reboot itself when it logs in. Move through to the desktop. 
+
+### 2) Setting up boot from M.2 
+
+Now we will set up the jetson so it will automatically boot from the M.2 card that is installed. First install `nvme-cli` 
+
+```
+sudo apt-get install -y nvme-cli
+```
+
+Now reboot, and test if the card can be read 
+
+```
+lsblk -f
+```
+
+If you want to check if you can read and write to it, you can mount it:
+
+```
+sudo mount /dev/nvme0n1p1 /media
+
+```
+But if you can see it after doing `lsblk -f` you're ready to move to the next step. 
+
+Now follow [these instructions](https://www.seeedstudio.com/blog/2020/06/22/boot-jetson-xavier-from-m-2-ssd/) to boot from the M.2
+In order to prepare the SSD for booting. We want 16GB of swap space, and a partition called SAM520SSD. 
+
+When you get to step 2, create a folder called `Development` in the home directory, to clone git repos that are stored locally to this folder 
+
+```
+cd 
+mkdir Development
+```
+
+And clone the repo mentioned in the instructions 
+
+```
+cd ~/Development 
+git clone https://github.com/jetsonhacks/rootOnNVMe.git
+cd rootOnNVMe
+```
+
+Then copy the rootfs file to your SSD
+
+```
+./copy-rootfs-ssd.sh
+```
+And finally run 
+
+```
+./setup-service.sh
+```
+
+And then sudo reboot. Reboot about 2-3 times, checking `lsblk -f` each time to make sure the changes have sticked. 
+
+# Set Up Software + OS Diamond Systems Version
+
+Below are the steps to create a camera jetson for Huntsman from scratch, and without cloud init using the diamond systems BSP. 
 
 ### 1) Initial boot
 
