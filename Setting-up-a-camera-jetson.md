@@ -142,14 +142,17 @@ cd ~/Development
 git clone https://github.com/jetsonhacks/rootOnNVMe.git
 cd rootOnNVMe
 ```
+**Remove the Ethernet cable **
 
-Then copy the rootfs file to your SSD
+It is very important that this next step completes in it's entirety or the jetson will be bricked and you will need to start again with a fresh install.  
+
+Copy the rootfs file to your SSD
 
 ```
 ./copy-rootfs-ssd.sh
 ```
 
-**The jetson will lose internet connection and reboot during this process**
+**If the jetson reboots during this process, something has gone wrong. Run the command again and again until it finishes. Do not try to set-up the service until it has competed. Do not have anyone remotely logged in during this process**
 
 And finally run 
 
@@ -173,6 +176,165 @@ Get ready to start installing
 sudo apt-get update
 sudo apt-get install nano 
 ```
+
+To ensure the jetson remains in sync with a correct time, point it to the google time servers 
+
+```
+sudo apt-get install ntp 
+sudo nano /etc/ntp.conf
+```
+Inside `ntp.conf` you should add the lines: 
+
+```
+server time1.google.com iburst
+server time2.google.com iburst
+server time3.google.com iburst
+server time4.google.com iburst 
+```
+Comment out any lines starting with server if this is not a fresh jetson. 
+
+Restart the NTP daemon using:
+
+```
+sudo service ntp reload
+```
+### 4) Set up the Huntsman user 
+
+Make a panoptes group and huntsman to all the needed groups 
+
+```
+sudo addgroup panoptes
+sudo usermod -a -G users,sudo,dialout,plugdev,docker,i2c,input,gpio,panoptes huntsman
+```
+
+### 5) Install everything that is needed 
+
+Note: docker-compose, python3 and pip are installed later 
+
+```
+sudo apt-get install byobu apt-transport-https ca-certificates git htop httpie jq neovim software-properties-common speedometer vim-nox watchdog sshfs 
+```
+### 6) Setting up sshfs
+
+Allow huntsman user to mount via sshfs by editing `fuse.conf`. Uncomment the line `user_allow_other`
+
+```
+sudo nano /etc/fuse.conf 
+```
+
+### 7) Install ALL the camera stuff! 
+
+This can be done in the one big chunk below 
+
+```
+sudo mkdir -p /var/huntsman/scripts
+sudo chown -R huntsman:huntsman /var/huntsman
+cd /var/huntsman/scripts
+wget https://raw.githubusercontent.com/AstroHuntsman/huntsman-pocs/develop/scripts/camera/install-camera-pi.sh -O /var/huntsman/scripts/install-camera-pi.sh
+sudo bash /var/huntsman/scripts/install-camera-pi.sh
+```
+
+If there is a problem on reboot, power cycle it 
+ 
+### 8) Public keys 
+
+After another reboot, get the public key for control computer. To do so, log onto the control computer, and from here:
+
+```
+ssh huntsman@XX.XX.XX.XX mkdir -p .ssh
+cat .ssh/id_rsa.pub | ssh huntsman@XX.XX.XX.XX 'cat >> .ssh/authorized_keys'
+```
+
+Where huntsman@XX.XX.XX.XX is the address of the jetson (change as needed)
+
+Now copy the jetson public key over to the control computer (change control comp ip as necessary). You will also need to ensure a new ssh key has been generated for the huntsman user. To check if this has been done check the output of `cat ~/.ssh/id_rsa.pub` which should contain a comment of the form `username@hostname` at the end of the file. The username should be `huntsman` (not `root`) and the hostname should match the hostname set for the jetson earlier.
+
+```
+ssh-copy-id -i ~/.ssh/id_rsa.pub huntsman@XX.XX.XX.XXX
+```
+
+### 9) Environment variables 
+
+Add the env variables panoptes needs to the `./bachrc` file 
+
+```
+nano /home/huntsman/.bashrc
+```
+Change XX.XX.XX.XX to the IP of the control computer, and add the lines:
+
+```
+export PANUSER=huntsman
+export PANOPTES_CONFIG_HOST=XX.XX.XX.XX
+```
+### 10) Installing python 3
+
+Unfortunately this doesn't come preinstall on older jetson jetbacks. 
+
+```
+sudo apt-get install python3.6
+```
+Now we need to force python 3 as the default - you don't need conda etc as everything will be in docker for now. Go to:
+
+```
+nano ~/.bashrc
+```
+
+Add the line:
+
+```
+alias python=python3 
+```
+And finally:
+
+```
+source ~/.bashrc
+sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 10
+```
+
+### 12) Installing pip and docker-compose 
+
+These can be tricky to install on the jetson because of `cryptography`. To force the install, use the temporary flag:  `$ export CRYPTOGRAPHY_DONT_BUILD_RUST=1`. This could take up to 10-15 minutes to install. 
+
+```
+sudo apt-get -y install python3-pip
+pip3 install setuptools_rust
+sudo apt-get install build-essential libssl-dev libffi-dev python-dev
+pip3 install cryptography
+pip3 install docker-compose
+```
+
+If there are problems using docker-compose afterwards, do a reboot. Now, the camera server should start in a byobu by itself. To check, just type `$ byobu` 
+
+### 13) Logs permissions 
+
+I've often found after a first attempt at running the camera script results in a failure to get into the logs file. To prevent this, you can change the permissions (not recommended) 
+
+```
+chmod 777 /var/huntsman/logs
+```
+
+If there is an error in doing so, maybe check if it is mounted or not, and unmount 
+
+```
+umount /var/huntsman/images 
+```
+
+### 14) UDEV rules
+
+You will also need to add some rules to the jetson to be able to use the astromechanics focuser. 
+
+```
+cd /etc/udev/rules.d
+nano astromech.rules
+```
+In the new file place:
+
+```
+#ASTROMECHANICS
+SUBSYSTEMS=="usb",  ATTRS{id_vendor}=="0403", ATTRS{id_product}=="6001", ATTRS{serial}=="AG0JKSV1", ATTRS{manufacturer}=="FTDI", GROUP="plugdev", MODE="0664"
+```
+
+And save! 
 
 # Set Up Software + OS Diamond Systems Version
 
