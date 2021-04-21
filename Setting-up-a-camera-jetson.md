@@ -89,6 +89,10 @@ sudo ./flash.sh jetson-xavier-nx-devkit-emmc mmcblk0p1
 
 All avaible USB devices should be listed. If the connection has been made, one of them will be `Manufacturer: NVIDIA Corp.`
 
+# Installing the M.2 Memory
+
+The instructions to do this with images are under `/huntsman_important_documents/subsystems/nvidia/Jetson Installing M.2 Memory`.
+
 # Set Up Software + OS
 
 Below are the steps to create a camera jetson for Huntsman from scratch, and without cloud init. 
