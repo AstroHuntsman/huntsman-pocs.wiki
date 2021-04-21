@@ -156,6 +156,21 @@ And finally run
 
 And then sudo reboot. Reboot about 2-3 times, checking `lsblk -f` each time to make sure the changes have sticked. 
 
+### 3) Installation time!
+
+The rest can be done headless, so grab the ip address to ssh in 
+
+```
+hostname -I
+```
+
+Get ready to start installing 
+
+```
+sudo apt-get update
+sudo apt-get install nano 
+```
+
 # Set Up Software + OS Diamond Systems Version
 
 Below are the steps to create a camera jetson for Huntsman from scratch, and without cloud init using the diamond systems BSP. 
