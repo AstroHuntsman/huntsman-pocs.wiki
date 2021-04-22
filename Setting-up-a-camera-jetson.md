@@ -274,7 +274,7 @@ pip3 install cryptography
 pip3 install docker-compose
 ```
 
-If there are problems using docker-compose afterwards, do a reboot. Now, the camera server should start in a byobu by itself. To check, just type `$ byobu` 
+You will need to sudo reboot before the changes take effect. Now, the camera server should start in a byobu by itself. To check, just type `$ byobu` 
 
 ### Further Notes 
 
