@@ -198,7 +198,6 @@ Restart the NTP daemon using:
 ```
 sudo service ntp reload
 ```
-### 4) Set up the Huntsman user 
 
 Make a panoptes group and huntsman to all the needed groups 
 
@@ -207,22 +206,19 @@ sudo addgroup panoptes
 sudo usermod -a -G users,sudo,dialout,plugdev,docker,i2c,input,gpio,panoptes huntsman
 ```
 
-### 5) Install everything that is needed 
-
 Note: docker-compose, python3 and pip are installed later 
 
 ```
 sudo apt-get install byobu apt-transport-https ca-certificates git htop httpie jq neovim software-properties-common speedometer vim-nox watchdog sshfs 
 ```
-### 6) Setting up sshfs
 
 Allow huntsman user to mount via sshfs by editing `fuse.conf`. Uncomment the line `user_allow_other`
 
 ```
 sudo nano /etc/fuse.conf 
 ```
-
-### 7) Install ALL the camera stuff! 
+ 
+Install ALL the camera stuff! 
 
 This can be done in the one big chunk below 
 
@@ -235,25 +231,6 @@ sudo bash /var/huntsman/scripts/install-camera-pi.sh
 ```
 
 If there is a problem on reboot, power cycle it 
- 
-### 8) Public keys 
-
-After another reboot, get the public key for control computer. To do so, log onto the control computer, and from here:
-
-```
-ssh huntsman@XX.XX.XX.XX mkdir -p .ssh
-cat .ssh/id_rsa.pub | ssh huntsman@XX.XX.XX.XX 'cat >> .ssh/authorized_keys'
-```
-
-Where huntsman@XX.XX.XX.XX is the address of the jetson (change as needed)
-
-Now copy the jetson public key over to the control computer (change control comp ip as necessary). You will also need to ensure a new ssh key has been generated for the huntsman user. To check if this has been done check the output of `cat ~/.ssh/id_rsa.pub` which should contain a comment of the form `username@hostname` at the end of the file. The username should be `huntsman` (not `root`) and the hostname should match the hostname set for the jetson earlier.
-
-```
-ssh-copy-id -i ~/.ssh/id_rsa.pub huntsman@XX.XX.XX.XXX
-```
-
-### 9) Environment variables 
 
 Add the env variables panoptes needs to the `./bachrc` file 
 
@@ -266,13 +243,7 @@ Change XX.XX.XX.XX to the IP of the control computer, and add the lines:
 export PANUSER=huntsman
 export PANOPTES_CONFIG_HOST=XX.XX.XX.XX
 ```
-### 10) Installing python 3
 
-Unfortunately this doesn't come preinstall on older jetson jetbacks. 
-
-```
-sudo apt-get install python3.6
-```
 Now we need to force python 3 as the default - you don't need conda etc as everything will be in docker for now. Go to:
 
 ```
@@ -284,14 +255,14 @@ Add the line:
 ```
 alias python=python3 
 ```
+
 And finally:
 
 ```
 source ~/.bashrc
-sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 10
 ```
 
-### 12) Installing pip and docker-compose 
+Installing pip3 and docker-compose
 
 These can be tricky to install on the jetson because of `cryptography`. To force the install, use the temporary flag:  `$ export CRYPTOGRAPHY_DONT_BUILD_RUST=1`. This could take up to 10-15 minutes to install. 
 
@@ -305,7 +276,7 @@ pip3 install docker-compose
 
 If there are problems using docker-compose afterwards, do a reboot. Now, the camera server should start in a byobu by itself. To check, just type `$ byobu` 
 
-### 13) Logs permissions 
+### Further Notes 
 
 I've often found after a first attempt at running the camera script results in a failure to get into the logs file. To prevent this, you can change the permissions (not recommended) 
 
@@ -319,7 +290,7 @@ If there is an error in doing so, maybe check if it is mounted or not, and unmou
 umount /var/huntsman/images 
 ```
 
-### 14) UDEV rules
+### UDEV rules for astromechanics
 
 You will also need to add some rules to the jetson to be able to use the astromechanics focuser. 
 
@@ -335,6 +306,23 @@ SUBSYSTEMS=="usb",  ATTRS{id_vendor}=="0403", ATTRS{id_product}=="6001", ATTRS{s
 ```
 
 And save! 
+
+### When you are in the mountain, and the jetson has been assigned it's ip address from the control computer 
+
+After another reboot, get the public key for control computer. To do so, log onto the control computer, and from here:
+
+```
+ssh huntsman@XX.XX.XX.XX mkdir -p .ssh
+cat .ssh/id_rsa.pub | ssh huntsman@XX.XX.XX.XX 'cat >> .ssh/authorized_keys'
+```
+
+Where huntsman@XX.XX.XX.XX is the address of the jetson (change as needed)
+
+Now copy the jetson public key over to the control computer (change control comp ip as necessary). You will also need to ensure a new ssh key has been generated for the huntsman user. To check if this has been done check the output of `cat ~/.ssh/id_rsa.pub` which should contain a comment of the form `username@hostname` at the end of the file. The username should be `huntsman` (not `root`) and the hostname should match the hostname set for the jetson earlier.
+
+```
+ssh-copy-id -i ~/.ssh/id_rsa.pub huntsman@XX.XX.XX.XXX
+```
 
 # Set Up Software + OS Diamond Systems Version
 
