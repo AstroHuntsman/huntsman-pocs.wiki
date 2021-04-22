@@ -282,12 +282,13 @@ I've often found after a first attempt at running the camera script results in a
 
 ```
 chmod 777 /var/huntsman/logs
+chmod 777 /var/huntsman/images
 ```
 
 If there is an error in doing so, maybe check if it is mounted or not, and unmount 
 
 ```
-umount /var/huntsman/images 
+sudo umount /var/huntsman/images 
 ```
 
 ### UDEV rules for astromechanics
