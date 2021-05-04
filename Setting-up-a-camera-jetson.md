@@ -221,7 +221,15 @@ Allow huntsman user to mount via sshfs by editing `fuse.conf`. Uncomment the lin
 ```
 sudo nano /etc/fuse.conf 
 ```
- 
+
+Add "ALL=(ALL) NOPASSWD:ALL" to sudoers file
+
+sudo nano /etc/sudoers
+
+And add the line:
+
+%huntsman  ALL=(ALL) NOPASSWD:ALL
+
 Install ALL the camera stuff! 
 
 This can be done in the one big chunk below 
