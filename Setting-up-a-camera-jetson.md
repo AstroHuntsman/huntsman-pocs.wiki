@@ -148,11 +148,15 @@ It is very important that this next step completes in it's entirety or the jetso
 
 Copy the rootfs file to your SSD
 
+## VERY IMPORTANT: READ THIS 
+
+This command must run properly or the Jetson will be bricked. The Jetsons do not like this command! 
+
+**If the jetson reboots during this process, it's not happy. When it reboots, check `lsblk -f`. If the nvme is not there, `sudo reboot` again. If it does not turn on again after this, power cycle it. Power cycle or reboot until `lsblk -f` shows the nvme device again. Then, try the command again. Repeat this process until the command has completed in its entirety and the jetson does not reboot. Then, run the command 2 more times. Each time you should see 0% in the progress bar, meaning that all files have been copied over. Only then is it safe to continue.** 
+
 ```
 ./copy-rootfs-ssd.sh
 ```
-
-**If the jetson reboots during this process, something has gone wrong. Run the command again and again until it finishes. Do not try to set-up the service until it has competed. Do not have anyone remotely logged in during this process**
 
 And finally run 
 
