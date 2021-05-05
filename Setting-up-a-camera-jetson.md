@@ -174,6 +174,16 @@ The rest can be done headless, so grab the ip address to ssh in
 hostname -I
 ```
 
+To find the MAC address of the two ethernet ports 
+
+```
+ip addr show eth0
+```
+
+```
+ip addr show eth1
+```
+
 Get ready to start installing 
 
 ```
