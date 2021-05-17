@@ -242,3 +242,18 @@ Type `crontab -e` to edit the crontab and then enter the following line:
 * 12 * * 0 /Users/huntsman/anaconda3/envs/huntsman-pocs-env/bin/python $POCS/pocs/utils/data.py
 ```
 This will cause the files to be downloaded every Sunday (`0`) at noon (`12`).
+
+#### Setup NFS server
+
+The NFS (network file system) server runs on the control computer so that the cameras can easily write new data to a shared images directory.
+
+```
+sudo apt -y update
+sudo apt install -y nfs-kernel-server
+
+# Edit the line below to replace the Xs with the corresponding numbers in the CC IP address
+sudo cat '/var/huntsman/images  XXX.XXX.XX.0/24(rw,sync,no_subtree_check)' >> /etc/export
+
+sudo exportfs -a
+sudo systemctl restart nfs-kernel-server
+```
