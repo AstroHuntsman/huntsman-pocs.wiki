@@ -336,6 +336,8 @@ And save!
 After another reboot, get the public key for control computer. To do so, log onto the control computer, and from here:
 
 ```
+sudo chown -R huntsman ~/.ssh/
+
 ssh huntsman@XX.XX.XX.XX mkdir -p .ssh
 cat .ssh/id_rsa.pub | ssh huntsman@XX.XX.XX.XX 'cat >> .ssh/authorized_keys'
 ```
