@@ -588,6 +588,9 @@ sudo mount /dev/nvme0n1p1 /media
 
 # To disable NVME booting:
 
+Wait for the jetson to boot to MMC - then look for this file - (make a copy of it first somewhere else like Desktop)
+
 ```
-Remove the file /etc/setssdroot.conf from the SD card
+cd /etc 
+rm setssdroot.conf
 ```
