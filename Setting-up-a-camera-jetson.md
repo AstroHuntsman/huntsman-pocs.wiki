@@ -232,7 +232,7 @@ Allow huntsman user to mount via sshfs by editing `fuse.conf`. Uncomment the lin
 sudo nano /etc/fuse.conf 
 ```
 
-Add "ALL=(ALL) NOPASSWD:ALL" to sudoers file
+Add something (read ALL lines below) to the sudoers file
 
 ```
 sudo nano /etc/sudoers
