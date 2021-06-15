@@ -593,4 +593,10 @@ Wait for the jetson to boot to MMC - then look for this file - (make a copy of i
 ```
 cd /etc 
 rm setssdroot.conf
+
+cd /etc/systemd/system
+sudo rm setssdroot.service 
+
+cd /sbin
+rm setssdroot.sh
 ```
