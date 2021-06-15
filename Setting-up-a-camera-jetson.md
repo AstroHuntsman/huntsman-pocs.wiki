@@ -585,3 +585,9 @@ Now lets check we can read and write to it. To do so:
 sudo mount /dev/nvme0n1p1 /media
 
 ```
+
+# To disable NVME booting:
+
+```
+Remove the file /etc/setssdroot.conf from the SD card
+```
