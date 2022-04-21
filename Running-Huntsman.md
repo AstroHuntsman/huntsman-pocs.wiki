@@ -4,17 +4,11 @@
 
 A lot of important technical information about Huntsman and its systems are kept in a Google Drive folder, 'huntsman important documents'. Before observing you should ensure you have access to this folder. Of particular use is the 'Hardware Device Info' document, which contains the IP addresses and account credentials for the Huntsman systems you will need to connect to.
 
-Google drive is also used to store the config files used to run huntsman. Symlinks created in the `huntsman-pocs/conf_files/` directory point to the latest config files in the huntsman google drive. If the google drive is not mounted the symlinks will be broken so it is important to check that google drive is mounted before proceeding.
-
 If the huntsman google drive is not mounted to the control computer file system it can be set up using the following command,
 ```
 google-drive-ocamlfuse ~/Desktop/googledrive/
 ```
-If required you can also recreate/refresh the symlinks using the following,
-```
-ln -s ~/Desktop/googledrive/huntsman\ important\ documents/subsystems/inventory/huntsman_local_dd_mm_yyyy.yaml /var/huntsman/huntsman-pocs/conf_files/huntsman_local.yaml
-ln -s ~/Desktop/googledrive/huntsman\ important\ documents/subsystems/inventory/device_info_local_dd_mm_yyyy.yaml /var/huntsman/huntsman-pocs/conf_files/device_info_local.yaml
-```
+
 ## VPN access
 
 In order to access any Huntsman systems you will need to be connected to the Huntsman VPN. It is an L2TP/IPsec VPN and the credentials needed to connect can be found in the 'Hardware Device Info' document. Mac OS X has native support for this VPN type, for Ubuntu Linux you may need to install `network-manager-l2tp` and `network-manager-l2tp-gnome` before configuring the VPN in Network Manager.
