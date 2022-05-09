@@ -165,6 +165,8 @@ See this [section](https://github.com/AstroHuntsman/huntsman-pocs/wiki/Running-H
 
 ## Log onto the control computer
 
+If the control computer is power cycled via `sudo reboot` you will need to also do a hard power cycle the control computer from the NPS. Turn it off for 30 seconds and then on again. 
+
 SSH into the main control computer and start or join a `byobu` session. Should be named `Huntsman` (list all by `byobu list-sessions`). 
 
 If no byobu is running, it can be started by navigating to `/var/huntsman/huntsman-pocs/scripts` and then run `python byobu_startup.py` to start the byobu. 
@@ -346,3 +348,15 @@ send_magic_packet("<insert control comp MAC address here>")
 
 ## Dome Home position not triggering
 Occasionally the dome controller will stop detecting when the dome passes the home position. This seems to occur when moving the dome for the first time after a couple of days of inactivity. Manually (or through TheSkyX GUI) sending the dome back and forth over the home position (using webcam for reference) appears to "fix" the problem. Restarting the dome control server running on the domepi also appears to help.
+
+## Capturing focus plots 
+
+Below is some code to download all the focus plots 
+```
+# huntsman observing shortcuts
+alias get_cfocus='ssh huntsman@192.168.80.100 "tar cf - /var/huntsman/images/focus/*/$(date -u +"%Y%m%d")T*/coarse-focus*.png"|tar xf - && cp -r ./var/huntsman/images/focus/*/ ./ && rm -r ./var'
+alias get_ffocus='ssh huntsman@192.168.80.100 "tar cf - /var/huntsman/images/focus/*/$(date -u +"%Y%m%d")T*/fine-focus*.png"|tar xf - && cp -r ./var/huntsman/images/focus/*/ ./ && rm -r ./var'
+alias get_cenA='ssh huntsman@192.168.80.100 "tar cf - /var/huntsman/images/fields/CentaurusA/*/*/$(date -u +"%Y%m%d")T*/*.fits"|tar xf - && cp -r ./var/huntsman/images/fields/CentaurusA/ ./ && rm -r ./var'
+alias get_ngc2997='ssh huntsman@192.168.80.100 "tar cf - /var/huntsman/images/fields/Ngc2997/*/*/$(date -u +"%Y%m%d")T*/*.fits"|tar xf - && cp -r ./var/huntsman/images/fields/Ngc2997/ ./ && rm -r ./var'
+alias get_flats='ssh huntsman@192.168.80.100 "tar cf - /var/huntsman/images/flat/*/$(date -u +"%Y%m%d")T*/*.fits"|tar xf - && cp -r ./var/huntsman/images/flat/*/ ./ && rm -r ./var'
+```
