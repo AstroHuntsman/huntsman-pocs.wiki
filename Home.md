@@ -2,6 +2,9 @@
 
 In this wiki you will find a few helpful hints to get you started in the Huntsman world of software development, including Github help, python tips, and a wealth of other handy bits and pieces that have been gathered by spiderlings over the years. 
 
+## Important Note 
+**If you sudo reboot Huntsman, you must also do a power cycle via the NPS!** The fitlet will not recover from sudo reboot and will hang indefinitely - so grab the NPS IP and password from the important docs, turn off the control computer power for a least 30 seconds, then switch back on.
+
 ## Getting Started
 
 There are a few things to download before you get started. If you haven't already, get yourself a [Github account](https://github.com/). This is where you will find the repository containing all of the Huntsman project software in development. 
