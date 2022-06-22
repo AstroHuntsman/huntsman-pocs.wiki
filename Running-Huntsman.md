@@ -126,6 +126,10 @@ First connect control computer to the Musca/TinyOS bluetooth device. This should
 ```
 systemctl start HuntsmanShutterConnection.service
 ```
+Sometimes the service will attempt to connect to the shutter and fail, to determine if this has occurred after a reboot you can check the status of the service:
+```
+systemctl status HuntsmanShutterConnection.service
+```
 Otherwise you can connect using the following command.
 ```
 sudo rfcomm connect rfcomm0 20:13:11:05:17:32
