@@ -40,7 +40,12 @@ http :5000/latest.json
 ```
 You can also check out Huntsman's dash weather monitor. Once connected to the VPN, in a web browser type ```<ip address of control computer>:<port number> ``` to view it. These details are in the Huntsman hardware device info document. 
 
-If the weather dash has not been started yet, navigate to `/var/huntsman/huntsman-environment-monitor/src/huntsmanenv` and run `python run_dash.py` in the byobu. 
+If the weather dash has not been started yet, run the following in the byobu session to start it.
+```
+cd /var/huntsman/huntsman-environment-monitor/src/huntsmanenv
+python run_dash.py
+```
+ 
  
 It is also a good idea to check other weather resources, e.g.
 
