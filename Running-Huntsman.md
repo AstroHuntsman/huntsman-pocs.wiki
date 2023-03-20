@@ -19,6 +19,21 @@ In order to remotely operate Huntsman's main control computer you will need to c
 
 # Preparation
 
+## Byobu session
+When you are observing, you will mostly be controlling the observatory and monitoring logs through a byobu session. Generally the bybou session should already be set up. You can check which byobu sessions are currently running by using the `byobu list-sessions` command. Here is an example of the output of this command:
+```
+(huntsman-pocs) huntsman@huntsman-control:/home/huntsman$ byobu list-sessions
+cams: 10 windows (created Mon Mar 20 17:57:26 2023)
+obs: 8 windows (created Mon Mar 20 17:55:55 2023)
+```
+This tells us that there is an "cams" byobu session consisting of 10 windows and a "obs" session consisting of 8 windows. These are the two byobu sessions you will use to run the huntsman telescope. If they are not present you can automatically set them up using the following shell commands; `obsbyobu` for the obs session and `cambyobu` for the cams session. Once you run the command, it will generally take ~50 seconds to setup, at which point you terminal will automatically connect to the new byobu sessino. To switch between these sessions you can use the `alt+up` and `alt+down` shortcuts. 
+
+The "cams" session contains 10 windows that each contain an ssh session for each of the 10 jetson control computers on the Huntsman Telescope. This session is useful for stopping/restarting huntsman camera servers or inspecting camera logs. 
+
+The "obs" byobu sessino consists of 8 windows named; DOCKER, POCS-CONTROL, LOGS, WDASH, NIFI-LOGS, IMAGES, ARCHIVE, CONFIG.
+
+If you wish to edit the `obsbyobu` or `cambyobu` commands, you can edit their function definitions which are found in the `/home/huntsman/.zsh_functions/` directory. 
+
 ## Webcams
 
 Open both the external and internal webcams in browser tabs. The IP addresses and account details are in the Hardware Device Info document. Do a visual check for bad weather, people in the dome or anything else potentially obstructing the movement of the mount. The internal webcam and can pan, tilt and zoom.
@@ -29,7 +44,9 @@ The dome lights (wall lights and control computer monitor) can be controlled fro
 
 ## Weather
 
-Huntsman has its own weather station (AAG CloudWatcher with anemometer) to enable it to make its own decisions about whether conditions are suitable for observing or not. We use the `panoptes/aag-weather` ([link](https://github.com/panoptes/aag-weather)) to take readings from sensor. To start the weather logging, do the following:
+Huntsman has its own weather station (AAG CloudWatcher with anemometer) to enable it to make its own decisions about whether conditions are suitable for observing or not. We use the `panoptes/aag-weather` ([link](https://github.com/panoptes/aag-weather)) to take readings from sensor. The weather logging should be started using the `docker-compose up`, see [here](https://github.com/AstroHuntsman/huntsman-pocs/wiki/Running-Huntsman#start-huntsman-pocs-docker-services).
+
+If for some reason you wish to start the weather logging by itself, without the other services defined in the main huntsman obs `docker-compose.yaml` file, do the following:
 ```
 cd $PANDIR/my-aag-weather
 docker-compose up
@@ -294,10 +311,6 @@ To close connections to all hardware and start afresh first park (or power down)
 
 Start over from the [top](https://github.com/AstroHuntsman/huntsman-pocs/wiki/Running-Huntsman#starting-huntsman-pocs).
 
-## Fix dome
-
-In a separate `byobu` session start up the dome as described [here](https://github.com/AstroHuntsman/huntsman-pocs/wiki/Running-Huntsman#dome-shutter) to get the instance and debug it.
-
 ## Setting observing time to test different POCS states
 
 From command line can set to just before evening twilight calibration sequence (time UTC):
@@ -365,7 +378,4 @@ Below is some code to download all the focus plots
 # huntsman observing shortcuts
 alias get_cfocus='ssh huntsman@192.168.80.100 "tar cf - /var/huntsman/images/focus/*/$(date -u +"%Y%m%d")T*/coarse-focus*.png"|tar xf - && cp -r ./var/huntsman/images/focus/*/ ./ && rm -r ./var'
 alias get_ffocus='ssh huntsman@192.168.80.100 "tar cf - /var/huntsman/images/focus/*/$(date -u +"%Y%m%d")T*/fine-focus*.png"|tar xf - && cp -r ./var/huntsman/images/focus/*/ ./ && rm -r ./var'
-alias get_cenA='ssh huntsman@192.168.80.100 "tar cf - /var/huntsman/images/fields/CentaurusA/*/*/$(date -u +"%Y%m%d")T*/*.fits"|tar xf - && cp -r ./var/huntsman/images/fields/CentaurusA/ ./ && rm -r ./var'
-alias get_ngc2997='ssh huntsman@192.168.80.100 "tar cf - /var/huntsman/images/fields/Ngc2997/*/*/$(date -u +"%Y%m%d")T*/*.fits"|tar xf - && cp -r ./var/huntsman/images/fields/Ngc2997/ ./ && rm -r ./var'
-alias get_flats='ssh huntsman@192.168.80.100 "tar cf - /var/huntsman/images/flat/*/$(date -u +"%Y%m%d")T*/*.fits"|tar xf - && cp -r ./var/huntsman/images/flat/*/ ./ && rm -r ./var'
 ```
