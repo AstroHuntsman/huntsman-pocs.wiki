@@ -26,7 +26,7 @@ When you are observing, you will mostly be controlling the observatory and monit
 cams: 10 windows (created Mon Mar 20 17:57:26 2023)
 obs: 8 windows (created Mon Mar 20 17:55:55 2023)
 ```
-This tells us that there is an "cams" byobu session consisting of 10 windows and a "obs" session consisting of 8 windows. These are the two byobu sessions you will use to run the huntsman telescope. If they are not present you can automatically set them up using the following shell commands; `obsbyobu` for the obs session and `cambyobu` for the cams session. Once you run the command, it will generally take ~50 seconds to setup, at which point you terminal will automatically connect to the new byobu sessino. To switch between these sessions you can use the `alt+up` and `alt+down` shortcuts. 
+This tells us that there is a "cams" byobu session consisting of 10 windows and an "obs" session consisting of 8 windows. These are the two byobu sessions you will use to run the huntsman telescope. If they are not present you can automatically set them up using the following shell commands; `obsbyobu` for the obs session and `cambyobu` for the cams session. Once you run the command, it will generally take ~50 seconds to setup, at which point you terminal will automatically connect to the new byobu session. To switch between these sessions you can use the `alt+up` and `alt+down` shortcuts. 
 
 The "cams" session contains 10 windows that each contain an ssh session for each of the 10 jetson control computers on the Huntsman Telescope. This session is useful for stopping/restarting huntsman camera servers or inspecting camera logs. 
 
