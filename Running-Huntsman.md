@@ -30,7 +30,7 @@ This tells us that there is a "cams" byobu session consisting of 10 windows and 
 
 The "cams" session contains 10 windows that each contain an ssh session for each of the 10 jetson control computers on the Huntsman Telescope. This session is useful for stopping/restarting huntsman camera servers or inspecting camera logs. 
 
-The "obs" byobu sessino consists of 8 windows named; DOCKER, POCS-CONTROL, LOGS, WDASH, NIFI-LOGS, IMAGES, ARCHIVE, CONFIG.
+The "obs" byobu session consists of 8 windows named; DOCKER, POCS-CONTROL, LOGS, WDASH, NIFI-LOGS, IMAGES, ARCHIVE, CONFIG.
 
 If you wish to edit the `obsbyobu` or `cambyobu` commands, you can edit their function definitions which are found in the `/home/huntsman/.zsh_functions/` directory. 
 
