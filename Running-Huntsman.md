@@ -104,7 +104,7 @@ grc tail -F logs/minifi-app.log
 ## File sync with `huntsman-pocs`
 
 At its current state, Huntsman uses the `huntsman.pocs.archive` module to sync all imaging data into dc-cloud.
-To start synchronization run `sync_data_with_remote_server.py` which is located within the docker (`pocs-control`) in `scripts/`.
+To start synchronization run `sync_data_with_remote_server.py` which is located within the docker (`pocs-control`) in `/huntsman/scripts/`.
 To run the file, you need to modify it using some information that is recorded in the "Hardware Device Info" document under "Synchronising data with the remote server (dc-cloud)"
 
 
