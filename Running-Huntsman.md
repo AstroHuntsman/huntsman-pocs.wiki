@@ -101,6 +101,13 @@ grc tail -F logs/minifi-app.log
 ./bin/minifi.sh stop
 ```
 
+## File sync with `huntsman.pocs.archive`
+
+At its current state, Huntsman uses the `huntsman.pocs.archive` module to sync all imaging data into dc-cloud.
+To start synchronization run `sync_data_with_remote_server.py` which is located within the docker (`pocs-control`) in `scripts/`.
+To run the file, you need to modify it using some information that is recorded in the "Hardware Device Info" document under "Synchronising data with the remote server (dc-cloud)"
+
+
 ## DomePi
 
 Connect to the Dome Pi (huntsmanpi010) via SSH as user `huntsman`, i.e. `ssh -Y huntsman@<IP address>`. The IP address and password are in the Huntsman Device Info document. Once logged in to the Dome Pi join the byobu session by entering `byobu`.
