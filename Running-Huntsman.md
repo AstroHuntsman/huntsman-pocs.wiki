@@ -24,13 +24,43 @@ When you are observing, you will mostly be controlling the observatory and monit
 ```
 (huntsman-pocs) huntsman@huntsman-control:/home/huntsman$ byobu list-sessions
 cams: 10 windows (created Mon Mar 20 17:57:26 2023)
-obs: 8 windows (created Mon Mar 20 17:55:55 2023)
+obs: 9 windows (created Mon Mar 20 17:55:55 2023)
 ```
-This tells us that there is a "cams" byobu session consisting of 10 windows and an "obs" session consisting of 8 windows. These are the two byobu sessions you will use to run the huntsman telescope. If they are not present you can automatically set them up using the following shell commands; `obsbyobu` for the obs session and `cambyobu` for the cams session. Once you run the command, it will generally take ~50 seconds to setup, at which point you terminal will automatically connect to the new byobu session. To switch between these sessions you can use the `alt+up` and `alt+down` shortcuts. 
+This tells us that there is a "cams" byobu session consisting of 10 windows and an "obs" session consisting of 8 windows. These are the two byobu sessions you will use to run the huntsman telescope. If they are not present you can automatically set them up using the following shell commands; `obsbyobu` for the obs session and `cambyobu` for the cams session. Once you run the command, it will generally take ~30 seconds to setup, at which point you terminal will automatically connect to the new byobu session. To switch between these sessions you can use the `alt+up` and `alt+down` shortcuts. When you run either of these commands, this is the terminal output you can expect while waiting for the setup to complete:
+```
+# takes about 30 seconds to run
+(huntsman-pocs) huntsman@huntsman-control:/home/huntsman/$ obsbyobu
+no server running on /tmp/tmux-1000/default
+Creating new Observatory byobu session, session name: obs
+Creating 1/9 Windows: DOCKER
+Creating 2/9 Windows: POCS-CONTROL
+Creating 3/9 Windows: LOGS
+Creating 4/9 Windows: WDASH
+Creating 5/9 Windows: NIFI-LOGS
+Creating 6/9 Windows: IMAGES
+Creating 7/9 Windows: UPLOAD
+Creating 8/9 Windows: ARCHIVE
+Creating 9/9 Windows: CONFIG
+
+# takes about 30 seconds
+(huntsman-pocs) huntsman@huntsman-control:/home/huntsman/$ cambyobu    
+no server running on /tmp/tmux-1000/default
+Creating new Cameras byobu session, session name: cams
+Creating new window for jetson 0
+Creating new window for jetson 1
+Creating new window for jetson 2
+Creating new window for jetson 3
+Creating new window for jetson 4
+Creating new window for jetson 5
+Creating new window for jetson 6
+Creating new window for jetson 7
+Creating new window for jetson 8
+Creating new window for jetson 9
+```
 
 The "cams" session contains 10 windows that each contain an ssh session for each of the 10 jetson control computers on the Huntsman Telescope. This session is useful for stopping/restarting huntsman camera servers or inspecting camera logs. 
 
-The "obs" byobu session consists of 8 windows named; DOCKER, POCS-CONTROL, LOGS, WDASH, NIFI-LOGS, IMAGES, ARCHIVE, CONFIG.
+The "obs" byobu session consists of 9 windows named; DOCKER, POCS-CONTROL, LOGS, WDASH, NIFI-LOGS, IMAGES, UPLOAD, ARCHIVE, CONFIG.
 
 If you wish to edit the `obsbyobu` or `cambyobu` commands, you can edit their function definitions which are found in the `/home/huntsman/.zsh_functions/` directory. 
 
@@ -60,7 +90,7 @@ You can also check out Huntsman's dash weather monitor. Once connected to the VP
 If the weather dash has not been started yet, run the following in the byobu session to start it.
 ```
 cd /var/huntsman/huntsman-environment-monitor/src/huntsmanenv
-python run_dash.py
+python webapp.py
 ```
  
  
@@ -101,23 +131,15 @@ grc tail -F logs/minifi-app.log
 ./bin/minifi.sh stop
 ```
 
-## File sync with `huntsman-pocs`
+## Alternative File sync using the SFTP script in `hutnsman-pocs`
 
-At its current state, Huntsman uses the `huntsman.pocs.archive` module to sync all imaging data into dc-cloud.
-To start synchronization run `sync_data_with_remote_server.py` which is located in `repos/huntsman-pocs/scripts/`.
-To run the file, you need to modify it using some information that is recorded in the "Hardware Device Info" document under "Synchronising data with the remote server (dc-cloud)":
+If nifi is not working for any reason, there is a backup file upload solution that uses sftp to sync files from the control computer to datacentral. The sftp script (`sync_data_with_remote_server.py`) can be found in the `/var/huntsman/huntsman-pocs/scripts` directory. The script has a number of parameters that are set in the the huntsman configure file found at `/var/huntsman/huntsman-config/conf_files/pocs/huntsman.yaml`, if you need to edit any of these parameters, they exist under the `remote_archiver` section in the config file.
 
+To start the script do the following (make sure to start this script from the UPLOAD window of the observatory byobu sessino):
 ```
-cd repos/huntsman-pocs/scripts/
-vim sync_data_with_remote_server.py
-```
-
-Modify the file and save it. Then run the code as follows:
-
-```
+cd /var/huntsman/huntsman-pocs/scripts/
 python sync_data_with_remote_server.py
 ```
-
 
 ## DomePi
 
