@@ -126,11 +126,11 @@ When the script is running it will ask if you would like to initialize miniforge
 
 Start a new terminal and type `conda info` to verify information about the install.
 
-We will create a specific python 3.8 environment called `huntsman-pocs`.
+We will create a specific python 3.9 environment called `huntsman-pocs`.
 
 ```sh
 # Create the enviornment, confirming when prompted.
-conda create --yes -n huntsman-pocs python=3.8
+conda create --yes -n huntsman-pocs python=3.9
 
 # Update shell rc to activate by default.
 cat <<EOF >> ~/.bashrc
