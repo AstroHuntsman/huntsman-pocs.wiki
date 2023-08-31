@@ -154,11 +154,11 @@ cd /var/huntsman/huntsman-dome/gRPC-server/ && sudo -E /usr/bin/python3 hx2dome.
 ```
 Here the `-r` tells the server to start in "real hardware" mode, you could also add a `-l` to enable debugging lights. To get help and a full description of command line options for the server use:
 ```
-python huntsman_dome_server.py -h
+python hx2dome.proto_server.py -h
 ```
-The dome control and server loggers also log to files at the lowest log level (`debug`). These can be found in `~/huntsman-dome/domehunter/logs/` as `domepi_*.log` and `server_log_yyyy_mm_dd.log` where the `yyyy_mm_dd` represents a date. The lower byobu pane is used to to display the lower level log messages from the server, which is useful for understanding the communication from TheSkyX and the server. The server log display can be set up by entering the follow commands:
+The dome control and server loggers also log to files at the lowest log level (`debug`). These can be found in `/var/huntsman/logs/` as `domepi_*.log` and `server_log_yyyy_mm_dd.log` where the `yyyy_mm_dd` represents a date. The lower byobu pane is used to to display the lower level log messages from the server, which is useful for understanding the communication from TheSkyX and the server. The server log display can be set up by entering the follow commands:
 ```
-cd ~/huntsman-dome/domehunter/logs/
+cd /var/huntsman/logs/
 tail -F -n 1000 server_log_yyyy_mm_dd.log
 ```
 
