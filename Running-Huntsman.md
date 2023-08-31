@@ -143,14 +143,14 @@ python sync_data_with_remote_server.py
 
 ## DomePi
 
-Connect to the Dome Pi (huntsmanpi010) via SSH as user `huntsman`, i.e. `ssh -Y huntsman@<IP address>`. The IP address and password are in the Huntsman Device Info document. Once logged in to the Dome Pi join the byobu session by entering `byobu`.
+Connect to the Dome Pi (huntsmanpi010) via SSH as user `huntsman`, i.e. `ssh huntsman@<IP address>`. The IP address and password are in the Huntsman Device Info document. Once logged in to the Dome Pi join the byobu session by entering `byobu`. There is an automatic systemd service that should set up the byobu session on boot and star the dome server. However, if you find this is not the case the procedure for setting things up is as follows:
 
-The byobu session should consists of a screen split horizontally into two panes. The top pane is used to start the python gRPC server that communicates with TheSkyX. It will display both `notice` level log messages from the dome control logger as well as `warning` level log messages from the server logger in the terminal. If you need to restart the dome server it can be done using the following commands:
+The byobu session should consists of two windows. The first window is used to start the python gRPC server that communicates with TheSkyX. It will display both `notice` level log messages from the dome control logger as well as `warning` level log messages from the server logger in the terminal. If you need to restart the dome server it can be done using the following commands:
 ```
 # create new bybobu session
 byobu new -s domecontrol -n domeserver
-# run this line to start domeserver as root
-cd /home/huntsman/huntsman-dome/domehunter/gRPC-server/ && sudo /home/huntsman/miniforge3/envs/huntsmandome/bin/python huntsman_dome_server.py -r
+# We have to run the dome server as root in order to control some of the automationhat features.
+cd /var/huntsman/huntsman-dome/gRPC-server/ && sudo -E /usr/bin/python3 hx2dome.proto_server.py -r
 ```
 Here the `-r` tells the server to start in "real hardware" mode, you could also add a `-l` to enable debugging lights. To get help and a full description of command line options for the server use:
 ```
