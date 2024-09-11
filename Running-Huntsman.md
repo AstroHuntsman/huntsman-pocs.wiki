@@ -1,22 +1,3 @@
-# Prerequisites
-
-## Google Drive access
-
-A lot of important technical information about Huntsman and its systems are kept in a Google Drive folder, 'huntsman important documents'. Before observing you should ensure you have access to this folder. Of particular use is the 'Hardware Device Info' document, which contains the IP addresses and account credentials for the Huntsman systems you will need to connect to.
-
-If the huntsman google drive is not mounted to the control computer file system it can be set up using the following command,
-```
-google-drive-ocamlfuse ~/Desktop/googledrive/
-```
-
-## VPN access
-
-In order to access any Huntsman systems you will need to be connected to the Huntsman VPN. It is an L2TP/IPsec VPN and the credentials needed to connect can be found in the 'Hardware Device Info' document. Mac OS X has native support for this VPN type, for Ubuntu Linux you may need to install `network-manager-l2tp` and `network-manager-l2tp-gnome` before configuring the VPN in Network Manager.
-
-## VNC client
-
-In order to remotely operate Huntsman's main control computer you will need to connect to it over VNC. In order to do this you will need a VNC client (e.g. Remmina) installed on your computer.
-
 # Preparation
 
 ## Byobu session
@@ -26,7 +7,7 @@ When you are observing, you will mostly be controlling the observatory and monit
 cams: 10 windows (created Mon Mar 20 17:57:26 2023)
 obs: 9 windows (created Mon Mar 20 17:55:55 2023)
 ```
-This tells us that there is a "cams" byobu session consisting of 10 windows and an "obs" session consisting of 8 windows. These are the two byobu sessions you will use to run the huntsman telescope. If they are not present you can automatically set them up using the following shell commands; `obsbyobu` for the obs session and `cambyobu` for the cams session. Once you run the command, it will generally take ~30 seconds to setup, at which point you terminal will automatically connect to the new byobu session. To switch between these sessions you can use the `alt+up` and `alt+down` shortcuts. When you run either of these commands, this is the terminal output you can expect while waiting for the setup to complete:
+This tells us that there is a "cams" byobu session consisting of 10 windows and an "obs" session consisting of 8 windows. These are the two byobu sessions you will use to run the huntsman telescope. If they are not present you can automatically set them up using the following shell commands; `obsbyobu` for the obs session and `cambyobu` for the cams session. Once you run the command, it will generally take ~30 seconds to setup, at which point your terminal will automatically connect to the new byobu session. To switch between these sessions you can use the `alt+up` and `alt+down` shortcuts. When you run either of these commands, this is the terminal output you can expect while waiting for the setup to complete:
 ```
 # takes about 30 seconds to run
 (huntsman-pocs) huntsman@huntsman-control:/home/huntsman/$ obsbyobu
@@ -131,7 +112,7 @@ grc tail -F logs/minifi-app.log
 ./bin/minifi.sh stop
 ```
 
-## Alternative File sync using the SFTP script in `hutnsman-pocs`
+## Alternative File sync using the SFTP script in `huntsman-pocs`
 
 If nifi is not working for any reason, there is a backup file upload solution that uses sftp to sync files from the control computer to datacentral. The sftp script (`sync_data_with_remote_server.py`) can be found in the `/var/huntsman/huntsman-pocs/scripts` directory. The script has a number of parameters that are set in the the huntsman configure file found at `/var/huntsman/huntsman-config/conf_files/pocs/huntsman.yaml`, if you need to edit any of these parameters, they exist under the `remote_archiver` section in the config file.
 
@@ -143,20 +124,28 @@ python sync_data_with_remote_server.py
 
 ## DomePi
 
-Connect to the Dome Pi (huntsmanpi010) via SSH as user `huntsman`, i.e. `ssh huntsman@<IP address>`. The IP address and password are in the Huntsman Device Info document. Once logged in to the Dome Pi join the byobu session by entering `byobu`. There is an automatic systemd service that should set up the byobu session on boot and star the dome server. However, if you find this is not the case the procedure for setting things up is as follows:
+Connect to the Dome Pi via SSH as user `huntsman`, i.e. `ssh huntsman@<IP address>`.
 
-The byobu session should consists of two windows. The first window is used to start the python gRPC server that communicates with TheSkyX. It will display both `notice` level log messages from the dome control logger as well as `warning` level log messages from the server logger in the terminal. If you need to restart the dome server it can be done using the following commands:
+### Checking on Dome Pi
+
+Once logged in to the Dome Pi join the byobu session by entering `byobu`. Can review logs, cancel the server, etc.
+
+### Procedure for setting dome pi up
+
+If you need to start the dome server it can be done using the following commands:
 ```
 # create new bybobu session
 byobu new -s domecontrol -n domeserver
 # We have to run the dome server as root in order to control some of the automationhat features.
-cd /var/huntsman/huntsman-dome/gRPC-server/ && sudo -E /usr/bin/python3 hx2dome.proto_server.py -r
+cd /home/huntsman/develop/huntsman-dome/domehunter/gRPC-server/ && sudo -E /usr/bin/python huntsman_dome_server.py -r
 ```
 Here the `-r` tells the server to start in "real hardware" mode, you could also add a `-l` to enable debugging lights. To get help and a full description of command line options for the server use:
 ```
-python hx2dome.proto_server.py -h
+python huntsman_dome_server.py -h
 ```
-The dome control and server loggers also log to files at the lowest log level (`debug`). These can be found in `/var/huntsman/logs/` as `domepi_*.log` and `server_log_yyyy_mm_dd.log` where the `yyyy_mm_dd` represents a date. The lower byobu pane is used to to display the lower level log messages from the server, which is useful for understanding the communication from TheSkyX and the server. The server log display can be set up by entering the follow commands:
+The dome control and server loggers also log to files at the lowest log level (`debug`). These can be found in `/var/huntsman/logs/` as `domepi_*.log` and `server_log_yyyy_mm_dd.log` where the `yyyy_mm_dd` represents a date. 
+
+The server log display can be set up by entering the follow commands:
 ```
 cd /var/huntsman/logs/
 tail -F -n 1000 server_log_yyyy_mm_dd.log
@@ -164,7 +153,7 @@ tail -F -n 1000 server_log_yyyy_mm_dd.log
 
 ## TheSkyX
 
-Connect to the main control computer via VNC (IP address and account details in the Hardware Device Info document). If TheSkyX is not already running click the 'X' icon to start it.
+Connect to the main control computer via VNC. If TheSkyX is not already running click the 'X' icon to start it.
 
 ### Autoguider
 
@@ -175,6 +164,8 @@ If the autoguider does not connect via TSX, you can try power cycling it using t
 ### Dome
 
 Click the Dome button to open the Dome tab. If the Dome status is 'Not Connected' click the Connect button. The status should change to 'Ready', a value should appear next to Azimuth and a rendition of the dome aperture should appear on the main display. You should then home the dome by pressing the 'Find Home' button in the TSX Dome window. The 'Find home' routine will calibrate the domes position as well as the "degrees per tick" of the rotatory encoder used to track dome rotation. If the dome has been manually moved, the 'Find Home' routine should be run again to re calibrate the dome's position.
+
+After 'Find Home', be sure to 'Park' dome if not using it immediately. This ensures the solar panel charging the dome shutter battery is facing the right direction.
 
 ### Mount
 
